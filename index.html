@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigentum – Schadensersatz &amp; Gutgläubiger Erwerb</title>
+<style>
+:root{
+  --a1:#d97706;--a1l:#fef3c7;--a1b:#fcd34d;   /* 3.2.2 amber */
+  --a2:#0d9488;--a2l:#ccfbf1;--a2b:#5eead4;   /* 3.2.3 teal */
+  --s1:#1d4ed8;--s1l:#dbeafe;--s1b:#93c5fd;   /* Obersatz */
+  --s2:#7c3aed;--s2l:#ede9fe;--s2b:#c4b5fd;   /* Voraussetzungen */
+  --s3:#c2410c;--s3l:#fff7ed;--s3b:#fdba74;   /* Subsumtion */
+  --s4:#15803d;--s4l:#dcfce7;--s4b:#86efac;   /* Ergebnis */
+  --ok:#16a34a;--okl:#dcfce7;--err:#dc2626;--errl:#fee2e2;
+  --bg:#f8f9fa;--card:#fff;--border:#e5e7eb;
+  --text:#1f2937;--muted:#6b7280;--hdr:#1e3a5f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+
+header{background:linear-gradient(135deg,#1e3a5f,#1d4ed8 55%,#0d9488 100%);color:#fff;padding:2rem 1.5rem 1.5rem;text-align:center}
+header h1{font-size:1.85rem;font-weight:800}
+header p{opacity:.85;margin-top:.35rem;font-size:.93rem}
+.badge-row{display:flex;gap:.5rem;justify-content:center;margin-top:.8rem;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.2rem .8rem;font-size:.7rem;font-weight:700;text-transform:uppercase}
+
+.tab-nav{display:flex;background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow-x:auto}
+.tab-nav::-webkit-scrollbar{height:3px}.tab-nav::-webkit-scrollbar-thumb{background:#c4b5fd;border-radius:3px}
+.tab-btn{flex:0 0 auto;padding:.8rem 1rem;border:none;background:none;font-size:.8rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:.15s;white-space:nowrap}
+.tab-btn:hover{color:var(--hdr);background:#f9fafb}
+.tab-btn.active{color:var(--hdr);border-bottom-color:var(--hdr);background:#f3f4f6}
+.tab-type{display:block;font-size:.58rem;font-weight:400;opacity:.65;margin-top:1px}
+.tab-content{display:none;max-width:1040px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.tab-content.active{display:block}
+
+.card{background:var(--card);border-radius:12px;padding:1.3rem;margin-bottom:1.1rem;box-shadow:0 1px 6px rgba(0,0,0,.07);border:1px solid var(--border)}
+.card-title{font-size:1rem;font-weight:800;color:var(--hdr);margin-bottom:.65rem;display:flex;align-items:center;gap:.4rem}
+.section-head{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:1.4rem 0 .6rem;padding:.3rem .7rem;border-radius:6px;display:inline-block}
+.sh-a1{background:var(--a1l);color:var(--a1)}.sh-a2{background:var(--a2l);color:var(--a2)}
+
+.sv-box{background:#f0f4ff;border-left:4px solid #1d4ed8;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.9rem;font-size:.88rem;line-height:1.8}
+.sv-box strong{color:#1e3a5f}
+.material-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#6b7280;margin-bottom:.3rem}
+.frage-box{background:#fef9c3;border-left:4px solid #d97706;border-radius:8px;padding:.8rem 1.1rem;font-size:.88rem;line-height:1.7;margin:.5rem 0}
+.tip-box{background:#fef9c3;border-left:4px solid #eab308;border-radius:8px;padding:.75rem 1rem;font-size:.83rem;line-height:1.65;margin:.6rem 0}
+.tip-box strong{color:#713f12}
+.warn-box{background:#fff7ed;border-left:4px solid #f97316;border-radius:8px;padding:.75rem 1rem;font-size:.83rem;margin:.6rem 0}
+.info-box{background:#f0f9ff;border-left:4px solid #0369a1;border-radius:8px;padding:.75rem 1rem;font-size:.83rem;line-height:1.7;margin:.6rem 0}
+.law-box{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:.85rem 1rem;font-size:.85rem;line-height:1.75;margin:.6rem 0}
+.law-box strong{color:#15803d}
+.disc-box{background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:8px;padding:.85rem 1.1rem;font-size:.88rem;line-height:1.7;margin:.7rem 0}
+
+.acc-item{margin-bottom:.6rem;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.acc-btn{width:100%;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;background:#f9fafb;border:none;cursor:pointer;font-weight:700;color:var(--hdr);font-size:.88rem;text-align:left;gap:.5rem}
+.acc-btn:hover{background:#f3f4f6}
+.acc-icon{font-size:.72rem;flex-shrink:0;transition:transform .2s}
+.acc-btn.open .acc-icon{transform:rotate(180deg)}
+.acc-body{display:none;padding:1rem 1.2rem;background:#fff;font-size:.86rem;line-height:1.8}
+.acc-body.open{display:block}
+
+.norm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:.8rem 0}
+@media(max-width:600px){.norm-grid{grid-template-columns:1fr}}
+.norm-card{border-radius:9px;padding:.9rem 1rem;border:1px solid}
+.norm-card.n1{background:#dbeafe;border-color:#93c5fd}.norm-card.n2{background:#dcfce7;border-color:#86efac}
+.norm-card.n3{background:#fef3c7;border-color:#fcd34d}.norm-card.n4{background:#ede9fe;border-color:#c4b5fd}
+.norm-card.n5{background:#ccfbf1;border-color:#5eead4}
+.norm-par{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.n1 .norm-par{color:#1d4ed8}.n2 .norm-par{color:#15803d}.n3 .norm-par{color:#d97706}
+.n4 .norm-par{color:#7c3aed}.n5 .norm-par{color:#0d9488}
+.norm-title{font-weight:800;font-size:.9rem;margin-bottom:.25rem}
+.norm-text{font-size:.78rem;line-height:1.65}
+
+/* TIMELINE */
+.timeline{display:flex;gap:0;margin:1rem 0;position:relative}
+.timeline::before{content:'';position:absolute;top:28px;left:40px;right:40px;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:2px}
+.tl-step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.tl-dot{width:18px;height:18px;border-radius:50%;border:3px solid;background:#fff;margin-bottom:.5rem;transition:.2s}
+.tl-label{font-size:.72rem;font-weight:700;text-align:center;color:var(--muted)}
+.tl-dot.d1{border-color:var(--a1)}.tl-dot.d2{border-color:#6366f1}.tl-dot.d3{border-color:var(--a2)}
+
+/* MC QUIZ */
+.q-item{margin-bottom:1rem;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.95rem 1.1rem}
+.q-text{font-weight:700;font-size:.88rem;margin-bottom:.6rem;line-height:1.5}
+.q-sub{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+.opt{display:block;padding:.42rem .8rem;margin:.25rem 0;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;font-size:.84rem;transition:.12s;user-select:none}
+.opt:hover{border-color:#7c3aed;background:#f5f3ff}
+.opt.correct{background:var(--okl);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--errl);border-color:var(--err);color:var(--err)}
+.q-fb{font-size:.8rem;margin-top:.45rem;display:none;padding:.4rem .8rem;border-radius:6px;line-height:1.55}
+.q-fb.show{display:block}
+.q-fb.ok{background:var(--okl);color:var(--ok);border:1px solid var(--s4b)}
+.q-fb.bad{background:var(--errl);color:var(--err);border:1px solid #fca5a5}
+
+/* LÜCKENTEXT */
+.lt-box{background:#f9fafb;border-radius:10px;padding:1.1rem 1.3rem;font-size:.9rem;line-height:2.4;border:1px solid var(--border);margin:.8rem 0}
+.lt-step-lbl{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.12rem .5rem;border-radius:4px;margin-right:.3rem;vertical-align:middle}
+.lt-s1{background:var(--s1);color:#fff}.lt-s2{background:var(--s2);color:#fff}
+.lt-s3{background:var(--s3);color:#fff}.lt-s4{background:var(--s4);color:#fff}
+select.blank{display:inline-block;border:none;border-bottom:2.5px solid var(--s2);background:#ede9fe;border-radius:4px 4px 0 0;padding:2px 8px 2px 6px;font-size:.87em;color:#4c1d95;cursor:pointer;font-family:inherit;font-weight:700;min-width:110px;vertical-align:middle;margin:0 2px;transition:.15s}
+select.blank:focus{outline:2px solid var(--s2)}
+select.blank.correct{border-bottom-color:var(--ok);background:var(--okl);color:var(--ok)}
+select.blank.wrong{border-bottom-color:var(--err);background:var(--errl);color:var(--err)}
+
+/* ROLE ASSIGNMENT */
+.role-exercise{margin:1rem 0}
+.role-case{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.7rem}
+.role-case-title{font-size:.8rem;font-weight:800;color:var(--hdr);margin-bottom:.7rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+@media(max-width:640px){.role-grid{grid-template-columns:1fr}}
+.role-person{border-radius:8px;padding:.6rem .8rem;border:1px solid var(--border);font-size:.8rem}
+.role-name{font-weight:700;font-size:.82rem;margin-bottom:.3rem}
+select.role-sel{width:100%;border:1.5px solid var(--border);background:#fff;border-radius:5px;padding:.25rem .4rem;font-size:.78rem;font-family:inherit;margin-top:.2rem;cursor:pointer}
+select.role-sel.correct{border-color:var(--ok);background:var(--okl)}
+select.role-sel.wrong{border-color:var(--err);background:var(--errl)}
+
+/* DECISION TREE */
+.decision-tree{margin:1rem 0}
+.dt-node{background:#fff;border:2px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;margin:.5rem auto;max-width:500px;font-size:.86rem;font-weight:700;text-align:center}
+.dt-node.dt-q{border-color:#6366f1;background:#f5f3ff}
+.dt-node.dt-yes{border-color:var(--ok);background:var(--okl);color:var(--ok)}
+.dt-node.dt-no{border-color:var(--err);background:var(--errl);color:var(--err)}
+.dt-node.dt-root{border-color:var(--hdr);background:#dbeafe;font-size:.9rem}
+.dt-row{display:flex;gap:1rem;justify-content:center;margin:.3rem 0}
+.dt-branch{flex:1;max-width:240px;text-align:center}
+.dt-arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1}
+.dt-label{font-size:.7rem;font-weight:700;color:var(--muted);margin:.2rem 0}
+
+/* CASE CHIPS */
+.case-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .75rem;border-radius:99px;font-size:.74rem;font-weight:700;border:1.5px solid;cursor:pointer;margin:.2rem;transition:.15s;user-select:none}
+.case-chip.teal{border-color:var(--a2);color:var(--a2);background:var(--a2l)}
+.case-chip.teal.active,.case-chip.teal:hover{background:var(--a2);color:#fff}
+.case-chip.amber{border-color:var(--a1);color:var(--a1);background:var(--a1l)}
+.case-chip.amber.active,.case-chip.amber:hover{background:var(--a1);color:#fff}
+
+/* GUTACHTEN CHECK */
+.gc-wrap{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1rem;margin:.7rem 0}
+.gc-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.gc-step{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.5rem;padding:.5rem .7rem;border-radius:7px}
+.gc-s1{background:var(--s1l)}.gc-s2{background:var(--s2l)}.gc-s3{background:var(--s3l)}.gc-s4{background:var(--s4l)}
+.gc-num{font-size:.65rem;font-weight:800;min-width:22px;padding-top:.1rem}
+.s1 .gc-num,.gc-s1 .gc-num{color:var(--s1)}.gc-s2 .gc-num{color:var(--s2)}.gc-s3 .gc-num{color:var(--s3)}.gc-s4 .gc-num{color:var(--s4)}
+
+/* BUTTONS */
+.btn{padding:.55rem 1.1rem;border-radius:7px;border:none;cursor:pointer;font-size:.83rem;font-weight:700;transition:.15s}
+.btn-primary{background:#1e3a5f;color:#fff}
+.btn-primary:hover{background:#0f2140}
+.btn-outline{background:#fff;color:var(--hdr);border:1.5px solid #c4b5fd}
+.btn-outline:hover{background:#f5f3ff}
+.btn-reset{background:#fff;color:var(--muted);border:1.5px solid var(--border)}
+.btn-reset:hover{background:#f9fafb}
+.action-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.val-summary{margin-top:.7rem;font-size:.85rem;padding:.7rem 1rem;border-radius:8px;display:none}
+.val-summary.show{display:block}
+.val-ok-sum{background:var(--okl);border:1px solid var(--s4b);color:var(--ok)}
+.val-err-sum{background:var(--errl);border:1px solid #fca5a5;color:var(--err)}
+.sol-box{display:none;margin-top:.8rem;background:#fff;border:2px solid #c4b5fd;border-radius:10px;padding:1.1rem}
+.sol-box.show{display:block}
+.sol-step{border-radius:7px;padding:.75rem 1rem;margin-bottom:.65rem;font-size:.86rem;line-height:1.75}
+.sol-step.s1{background:var(--s1l);border-left:4px solid var(--s1)}.sol-step.s2{background:var(--s2l);border-left:4px solid var(--s2)}
+.sol-step.s3{background:var(--s3l);border-left:4px solid var(--s3)}.sol-step.s4{background:var(--s4l);border-left:4px solid var(--s4)}
+.sol-lbl{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem}
+.s1 .sol-lbl{color:var(--s1)}.s2 .sol-lbl{color:var(--s2)}.s3 .sol-lbl{color:var(--s3)}.s4 .sol-lbl{color:var(--s4)}
+.formtab{width:100%;border-collapse:collapse;font-size:.82rem;margin:.6rem 0}
+.formtab th,.formtab td{padding:.45rem .7rem;border:1px solid var(--border);text-align:left;vertical-align:top}
+.formtab th{background:#f3f4f6;color:var(--hdr);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏛️ Das Eigentum im BGB</h1>
+  <p>Schadensersatz ohne Verschulden &amp; Gutgläubiger Eigentumserwerb | 12. Jhg. WR</p>
+  <div class="badge-row">
+    <span class="badge">§ 816 BGB</span>
+    <span class="badge">§§ 929 · 932 · 935 BGB</span>
+    <span class="badge">3.2.2 &amp; 3.2.3</span>
+    <span class="badge">7 Fallbeispiele</span>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('theorie',this)">📖 Theorie<span class="tab-type">Normen &amp; Quiz</span></button>
+  <button class="tab-btn" onclick="showTab('t322',this)">⚖️ 3.2.2<span class="tab-type">§ 816 BGB</span></button>
+  <button class="tab-btn" onclick="showTab('t323a',this)">🎨 3.2.3 – Fälle<span class="tab-type">M1–M3</span></button>
+  <button class="tab-btn" onclick="showTab('t323b',this)">🚗 3.2.3 – Vertiefung<span class="tab-type">M4–M8 &amp; Gutachten</span></button>
+</nav>
+
+<!-- ════════════════════════════════ TAB 1: THEORIE ════════════════════════════════ -->
+<section id="tab-theorie" class="tab-content active">
+
+  <div class="card">
+    <div class="card-title">📌 Überblick: Eigentumsschutz im BGB</div>
+    <p style="font-size:.88rem;margin-bottom:.8rem">Wer Eigentümer einer Sache ist, hat grundsätzlich das Recht, sie von jedem Besitzer herauszuverlangen (§ 985 BGB). Doch was passiert, wenn jemand die Sache gutgläubig erworben hat – oder wenn ein Nichtberechtigter sie verkauft hat? Das BGB regelt dies differenziert in §§ 816, 929, 932 und 935.</p>
+    <div class="norm-grid">
+      <div class="norm-card n1"><div class="norm-par">§ 985 BGB</div><div class="norm-title">Herausgabeanspruch</div><div class="norm-text">Eigentümer kann vom Besitzer Herausgabe verlangen – <em>außer</em> bei gutgläubigem Erwerb.</div></div>
+      <div class="norm-card n2"><div class="norm-par">§ 816 BGB</div><div class="norm-title">Verfügung eines Nichtberechtigten</div><div class="norm-text">Nichtberechtigter muss das Erlangte herausgeben – <em>ohne</em> Verschuldenserfordernis.</div></div>
+      <div class="norm-card n3"><div class="norm-par">§§ 929/932 BGB</div><div class="norm-title">Gutgläubiger Eigentumserwerb</div><div class="norm-text">Gutgläubiger Erwerber wird Eigentümer, auch wenn Veräußerer nicht berechtigt war.</div></div>
+      <div class="norm-card n4"><div class="norm-par">§ 935 BGB</div><div class="norm-title">Kein gutgläubiger Erwerb</div><div class="norm-text">Abhandengekommen (gestohlen, verloren): kein gutgläubiger Erwerb möglich.</div></div>
+      <div class="norm-card n5"><div class="norm-par">§ 1006 BGB</div><div class="norm-title">Besitzvermutung</div><div class="norm-text">Zugunsten des Besitzers wird vermutet, dass er Eigentümer der Sache ist.</div></div>
+    </div>
+  </div>
+
+  <!-- § 816 BGB -->
+  <div class="acc-item">
+    <button class="acc-btn open" onclick="toggleAcc(this)">
+      <span>⚖️ § 816 BGB – Verfügung eines Nichtberechtigten (Schadensersatz ohne Verschulden)</span><span class="acc-icon">▼</span>
+    </button>
+    <div class="acc-body open">
+      <div class="law-box">
+        <strong>§ 816 Abs. 1 Satz 1 BGB:</strong> Trifft ein Nichtberechtigter über einen Gegenstand eine Verfügung, die dem Berechtigten gegenüber wirksam ist, so ist er dem Berechtigten zur Herausgabe des durch die Verfügung Erlangten verpflichtet.<br><br>
+        <strong>§ 816 Abs. 1 Satz 2 BGB:</strong> Ist die Verfügung unentgeltlich, so trifft die gleiche Verpflichtung denjenigen, welcher auf Grund der Verfügung unmittelbar einen rechtlichen Vorteil erlangt.
+      </div>
+      <p><strong>Schlüsselbegriffe:</strong></p>
+      <table class="formtab" style="margin-top:.5rem">
+        <tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr>
+        <tr><td><strong>Nichtberechtigter</strong></td><td>Person, die über eine fremde Sache verfügt, ohne dazu berechtigt zu sein</td><td>Bekannter verkauft Mirkos Auto</td></tr>
+        <tr><td><strong>Verfügung</strong></td><td>Rechtsgeschäft, das unmittelbar auf ein Recht einwirkt (z.B. Übereignung, Verpfändung)</td><td>Verkauf = Übereignung</td></tr>
+        <tr><td><strong>Wirksam ggü. Berechtigtem</strong></td><td>Gutgläubiger Erwerb (§ 932 BGB): Käufer wird Eigentümer, Mirko verliert Eigentum</td><td>Käufer wusste nicht, dass Auto fremdes Eigentum</td></tr>
+        <tr><td><strong>Das Erlangte</strong></td><td>Was der Nichtberechtigte durch die Verfügung bekommen hat (Kaufpreis, Schenkung…)</td><td>800 € Kaufpreis</td></tr>
+        <tr><td><strong>Ohne Verschulden</strong></td><td>§ 816 greift auch ohne Fahrlässigkeit/Vorsatz – anders als § 823 BGB!</td><td>Bekannter muss 800 € zurückgeben, egal ob er fahrlässig handelte</td></tr>
+      </table>
+      <div class="tip-box"><strong>💡 Merksatz:</strong> § 816 BGB schützt den ursprünglichen Eigentümer durch Bereicherungsausgleich: Der Nichtberechtigte muss das Erlangte herausgeben – mehr aber auch nicht (außer bei § 823 BGB!).</div>
+      <div class="warn-box"><strong>⚠️ Wichtig:</strong> § 816 gibt nur Anspruch auf das <em>Erlangte</em> (z.B. 800 €), nicht auf den tatsächlichen Wert der Sache (2.000 €). Für den vollen Wert braucht man § 823 BGB – der erfordert aber Verschulden!</div>
+    </div>
+  </div>
+
+  <!-- Gutgläubiger Erwerb -->
+  <div class="acc-item">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      <span>🔄 §§ 929, 932, 935 BGB – Gutgläubiger Eigentumserwerb</span><span class="acc-icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <p style="margin-bottom:.7rem"><strong>§ 929 BGB</strong> – Normaler Eigentumserwerb: Einigung über Eigentumsübergang + Übergabe der Sache. <em>Aber:</em> Veräußerer muss Eigentümer sein.</p>
+      <div class="law-box">
+        <strong>§ 932 Abs. 1 BGB:</strong> Durch eine nach § 929 erfolgte Veräußerung wird der Erwerber auch dann Eigentümer, wenn die Sache nicht dem Veräußerer gehört – es sei denn, er ist zu der Zeit, zu der er nach diesen Vorschriften Eigentum erwerben würde, nicht in gutem Glauben.<br><br>
+        <strong>§ 932 Abs. 2 BGB:</strong> Der Erwerber ist nicht in gutem Glauben, wenn ihm bekannt oder infolge grober Fahrlässigkeit unbekannt ist, dass die Sache nicht dem Veräußerer gehört.
+      </div>
+      <div class="law-box" style="margin-top:.5rem">
+        <strong>§ 935 Abs. 1 BGB:</strong> Der Erwerb des Eigentums auf Grund der §§ 932 bis 934 tritt nicht ein, wenn die Sache dem Eigentümer gestohlen worden, verloren gegangen oder sonst abhandengekommen war.
+      </div>
+      <div class="decision-tree">
+        <div class="dt-node dt-root">❓ Kann gutgläubig Eigentum erworben werden?</div>
+        <div class="dt-row">
+          <div class="dt-branch">
+            <div class="dt-label">1. § 929 erfüllt?<br>(Einigung + Übergabe)</div>
+            <div class="dt-node" style="font-size:.78rem;padding:.5rem">JA → weiter<br>NEIN → kein Erwerb</div>
+          </div>
+          <div class="dt-branch">
+            <div class="dt-label">2. Sache abhandengekommen?<br>(§ 935 BGB)</div>
+            <div class="dt-node dt-no" style="font-size:.78rem;padding:.5rem">JA → kein gutgl. Erwerb!</div>
+            <div class="dt-node dt-yes" style="font-size:.78rem;padding:.5rem">NEIN → weiter</div>
+          </div>
+          <div class="dt-branch">
+            <div class="dt-label">3. Erwerber gutgläubig?<br>(§ 932 II: keine grob. Fahrl.)</div>
+            <div class="dt-node dt-yes" style="font-size:.78rem;padding:.5rem">JA → gutgl. Erwerb ✓</div>
+            <div class="dt-node dt-no" style="font-size:.78rem;padding:.5rem">NEIN → kein Erwerb</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-box"><strong>🔑 Abhandengekommen (§ 935) vs. freiwilliger Besitzverlust:</strong><br>
+      <strong>Abhandengekommen</strong> (§ 935): Diebstahl, Verlust, Entwendung → kein gutgläubiger Erwerb möglich.<br>
+      <strong>Freiwilliger Besitzverlust</strong> (Leihe, Verwahrung, Miete): Gutgläubiger Erwerb nach § 932 BGB möglich.</div>
+    </div>
+  </div>
+
+  <!-- § 1006 + Prüfschema -->
+  <div class="acc-item">
+    <button class="acc-btn" onclick="toggleAcc(this)">
+      <span>📋 Prüfschema: Gutgläubiger Eigentumserwerb (§ 932 BGB)</span><span class="acc-icon">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="gc-wrap">
+        <div class="gc-label" style="color:var(--s1)">Schritt 1 – Obersatz</div>
+        <div class="gc-step gc-s1"><div class="gc-num">O</div><div>X könnte Eigentümer der Sache geworden sein gem. §§ 929, 932 Abs. 1 BGB, obwohl Y (Veräußerer) nicht Eigentümer war.</div></div>
+        <div class="gc-label" style="color:var(--s2);margin-top:.5rem">Schritt 2 – Voraussetzungen</div>
+        <div class="gc-step gc-s2"><div class="gc-num">V1</div><div><strong>§ 929 BGB (Einigung + Übergabe):</strong> Dingliche Einigung über Eigentumsübergang + körperliche Übergabe der Sache.</div></div>
+        <div class="gc-step gc-s2"><div class="gc-num">V2</div><div><strong>Kein Abhandenkommen (§ 935):</strong> Die Sache darf nicht gestohlen/verloren/sonstwie abhandengekommen sein.</div></div>
+        <div class="gc-step gc-s2"><div class="gc-num">V3</div><div><strong>Gutgläubigkeit (§ 932 II):</strong> Erwerber hatte keine positive Kenntnis und war nicht grob fahrlässig unwissend, dass der Veräußerer kein Eigentümer ist.</div></div>
+        <div class="gc-label" style="color:var(--s3);margin-top:.5rem">Schritt 3 – Subsumtion &amp; Ergebnis</div>
+        <div class="gc-step gc-s3"><div class="gc-num">S</div><div>Alle drei Voraussetzungen auf den konkreten Sachverhalt anwenden → (+) oder (–) für jede.</div></div>
+        <div class="gc-step gc-s4"><div class="gc-num">E</div><div>X hat (kein) Eigentum gem. §§ 929, 932 Abs. 1 BGB erworben.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card" style="margin-top:1.3rem">
+    <div class="card-title">🧠 Wissenstest – Grundbegriffe</div>
+
+    <div class="q-item" id="tq1">
+      <div class="q-text">1. Was ist der wesentliche Unterschied zwischen § 823 BGB und § 816 BGB?</div>
+      <label class="opt" onclick="answerQ('tq1',false)">§ 823 BGB erfordert keinen Schaden, § 816 BGB schon.</label>
+      <label class="opt" onclick="answerQ('tq1',true)">§ 823 BGB erfordert Verschulden (Vorsatz/Fahrlässigkeit), § 816 BGB haftet der Nichtberechtigte auch ohne Verschulden. ✓</label>
+      <label class="opt" onclick="answerQ('tq1',false)">Beide §§ setzen Verschulden voraus, § 823 BGB nur Vorsatz.</label>
+      <div class="q-fb" id="tq1-fb"></div>
+    </div>
+
+    <div class="q-item" id="tq2">
+      <div class="q-text">2. In welchem Fall ist ein gutgläubiger Erwerb gem. § 932 BGB NICHT möglich?</div>
+      <label class="opt" onclick="answerQ('tq2',false)">Wenn der Käufer den Veräußerer persönlich kennt.</label>
+      <label class="opt" onclick="answerQ('tq2',false)">Wenn der Kaufpreis besonders niedrig ist.</label>
+      <label class="opt" onclick="answerQ('tq2',true)">Wenn die Sache dem Eigentümer abhandengekommen (gestohlen, verloren) war (§ 935 BGB). ✓</label>
+      <label class="opt" onclick="answerQ('tq2',false)">Wenn kein schriftlicher Kaufvertrag vorliegt.</label>
+      <div class="q-fb" id="tq2-fb"></div>
+    </div>
+
+    <div class="q-item" id="tq3">
+      <div class="q-text">3. Was besagt § 816 Abs. 1 Satz 2 BGB bei einer unentgeltlichen Verfügung (z.B. Schenkung)?</div>
+      <label class="opt" onclick="answerQ('tq3',false)">Der Schenker haftet doppelt – einmal aus § 816 I S. 1 und einmal aus § 823.</label>
+      <label class="opt" onclick="answerQ('tq3',true)">Nicht der Nichtberechtigte (Schenker), sondern der Beschenkte muss die Sache/den Vorteil zurückgeben. ✓</label>
+      <label class="opt" onclick="answerQ('tq3',false)">Bei Schenkungen gilt § 816 BGB gar nicht – nur bei entgeltlichen Geschäften.</label>
+      <div class="q-fb" id="tq3-fb"></div>
+    </div>
+
+    <div class="q-item" id="tq4">
+      <div class="q-text">4. Was bedeutet „grobe Fahrlässigkeit" bei § 932 Abs. 2 BGB (kein gutgläubiger Erwerb)?</div>
+      <label class="opt" onclick="answerQ('tq4',false)">Der Käufer wusste genau, dass die Sache gestohlen war.</label>
+      <label class="opt" onclick="answerQ('tq4',true)">Der Käufer hat elementarste Sorgfaltspflichten missachtet – bei normalem Nachfragen hätte er die Nicht-Berechtigung erkennen müssen. ✓</label>
+      <label class="opt" onclick="answerQ('tq4',false)">Grobe Fahrlässigkeit liegt vor, wenn der Kaufpreis mehr als 10 % unter dem Marktwert liegt.</label>
+      <div class="q-fb" id="tq4-fb"></div>
+    </div>
+
+    <div class="q-item" id="tq5">
+      <div class="q-text">5. Was sagt § 1006 BGB über den Besitzer einer Sache?</div>
+      <label class="opt" onclick="answerQ('tq5',false)">Der Besitzer muss aktiv beweisen, dass er Eigentümer ist.</label>
+      <label class="opt" onclick="answerQ('tq5',true)">Zugunsten des Besitzers wird vermutet, dass er Eigentümer ist (Besitzvermutung). ✓</label>
+      <label class="opt" onclick="answerQ('tq5',false)">Nur der eingetragene Eigentümer gilt als Eigentümer, nicht der Besitzer.</label>
+      <div class="q-fb" id="tq5-fb"></div>
+    </div>
+
+    <div class="q-item" id="tq6">
+      <div class="q-text">6. Mirko hat seinen Oldtimer (Wert: 2.000 €) einem Bekannten zur Verwahrung überlassen. Dieser verkauft das Auto eigenmächtig für 800 €. Wieviel kann Mirko maximal von seinem Bekannten über § 816 Abs. 1 S. 1 BGB verlangen?</div>
+      <label class="opt" onclick="answerQ('tq6',false)">2.000 € – den tatsächlichen Wert des Oldtimers</label>
+      <label class="opt" onclick="answerQ('tq6',true)">800 € – das, was der Bekannte durch die Verfügung erlangt hat ✓</label>
+      <label class="opt" onclick="answerQ('tq6',false)">0 € – § 816 BGB gilt nur bei Schenkungen</label>
+      <div class="q-fb" id="tq6-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ TAB 2: 3.2.2 ════════════════════════════════ -->
+<section id="tab-t322" class="tab-content">
+  <div class="card">
+    <div class="card-title">⚖️ 3.2.2 – Schadensersatz ohne Verschulden: Was kann der Eigentümer verlangen?</div>
+    <div class="info-box">Lernziel: Sie erörtern anhand konkreter Beispiele die Möglichkeiten eines gerechten Interessensausgleichs und begründen Ansprüche des ursprünglichen Eigentümers im Falle der Verfügung eines Nichtberechtigten juristisch fundiert.</div>
+  </div>
+
+
+  <!-- Zusammenhang 3.2.2 -->
+  <div class="card" style="border-left:4px solid var(--a1);background:var(--a1l)">
+    <div class="card-title" style="color:var(--a1)">🔗 Rechtlicher Zusammenhang – Was prüfen wir hier?</div>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.6rem">In diesem Abschnitt geht es um eine häufige Lebenssituation: Jemand gibt seine Sache in gute Hände – aber derjenige verfügt eigenmächtig darüber. Der ursprüngliche Eigentümer verliert möglicherweise sein Eigentum durch den <strong>gutgläubigen Erwerb</strong> des Käufers (§§ 929, 932 BGB). Was bleibt ihm dann noch?</p>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.6rem"><strong>Warum scheidet § 985 BGB (Herausgabeanspruch) oft aus?</strong><br>§ 985 BGB setzt voraus, dass der Anspruchsteller noch <em>Eigentümer</em> ist. Hat ein gutgläubiger Dritter die Sache aber wirksam erworben (§ 932 BGB), ist der ursprüngliche Eigentümer nicht mehr Eigentümer – § 985 greift dann ins Leere.</p>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.3rem"><strong>Die Lösung: § 816 BGB (Bereicherungsausgleich)</strong><br>§ 816 BGB schafft einen Ausgleich: Der Nichtberechtigte muss das herausgeben, was er durch die Verfügung erlangt hat – <em>ohne dass Verschulden nötig ist!</em> Achten Sie auf den wichtigen Unterschied:</p>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem">
+      <div style="flex:1;min-width:220px;background:#fff;border-radius:.5rem;padding:.7rem .9rem;border:1px solid #fbbf24">
+        <strong style="color:#92400e">§ 816 I S. 1 – Entgeltlich</strong><br>
+        <span style="font-size:.83rem">Nichtberechtigter <em>verkauft</em> die Sache → Käufer erlangt Eigentum gutgläubig → Nichtberechtigter muss den Kaufpreis herausgeben</span>
+      </div>
+      <div style="flex:1;min-width:220px;background:#fff;border-radius:.5rem;padding:.7rem .9rem;border:1px solid #fbbf24">
+        <strong style="color:#92400e">§ 816 I S. 2 – Unentgeltlich</strong><br>
+        <span style="font-size:.83rem">Nichtberechtigter <em>verschenkt</em> die Sache → Beschenkter erlangt Eigentum gutgläubig → Beschenkter (!) muss die Sache herausgeben</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1: MIRKOS OLDTIMER -->
+  <div class="section-head sh-a1">📋 Fall M1 – Autoverkauf ohne Einverständnis</div>
+  <div class="card">
+    <div class="material-label">Materialtext M1</div>
+    <div class="sv-box">
+      <strong>Sachverhalt (Forum-Beitrag, gekürzt):</strong><br>
+      Mirko (M) wurde am 12.12. nach einem schweren Unfall ins Krankenhaus eingeliefert. Sein Auto stand auf einer öffentlichen Straße. Er bat einen Bekannten (B), das Auto einzulagern, stillzulegen und übergab ihm alle Fahrzeugpapiere (Fahrzeugbrief etc.).<br><br>
+      Am 28.01. wurde Mirko aus der Reha entlassen. Er erfuhr: B hatte den Oldtimer ohne Einverständnis für <strong>800 €</strong> verkauft. Das Fahrzeug war als Oldtimer (H-Kennzeichen) mindestens <strong>2.000 €</strong> wert. Der Käufer (K) wusste nicht, dass das Auto Mirko gehörte.<br><br>
+      B hat Mirko bereits 250 € übergeben und weigert sich, mehr zu zahlen. Schulden hatte Mirko bei B nicht.<br><br>
+      <strong>Mirkos Fragen:</strong><br>
+      (1) Gibt es eine Möglichkeit, sein Auto zurückzubekommen?<br>
+      (2) Kann er von B die ganzen 800 € verlangen, die B beim Verkauf bekommen hat?<br>
+      (3) Muss B ggf. den tatsächlichen Wert (2.000 €) ersetzen?
+    </div>
+  </div>
+
+  <!-- A1: Chronologische Zuordnung -->
+  <div class="card">
+    <div class="card-title">📅 Aufgabe A1 – Eigentums- und Besitzverhältnisse chronologisch klären</div>
+    <p style="font-size:.86rem;margin-bottom:.8rem">Wählen Sie für jede Person die richtige rechtliche Stellung zu den drei Zeitpunkten aus.</p>
+
+    <div class="role-exercise" id="roleEx1">
+      <div class="role-case">
+        <div class="role-case-title">⏱️ Phase 1: Vor dem Unfall (Mirko hat das Auto selbst)</div>
+        <div class="role-grid">
+          <div class="role-person">
+            <div class="role-name">👤 Mirko (M)</div>
+            <select class="role-sel" data-correct="Eigentümer + Besitzer" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Eigentümer + Besitzer</option><option>Nur Eigentümer</option><option>Nur Besitzer</option><option>Weder Eigentümer noch Besitzer</option>
+            </select>
+          </div>
+          <div class="role-person">
+            <div class="role-name">👤 Bekannter (B)</div>
+            <select class="role-sel" data-correct="Weder Eigentümer noch Besitzer" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Eigentümer + Besitzer</option><option>Nur Eigentümer</option><option>Unmittelbarer Besitzer</option><option>Weder Eigentümer noch Besitzer</option>
+            </select>
+          </div>
+          <div class="role-person">
+            <div class="role-name">👤 Käufer (K)</div>
+            <select class="role-sel" data-correct="Weder Eigentümer noch Besitzer" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Eigentümer</option><option>Mittelbarer Besitzer</option><option>Weder Eigentümer noch Besitzer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="role-case">
+        <div class="role-case-title">⏱️ Phase 2: Auto in der Garage beim Bekannten (Mirko im Krankenhaus)</div>
+        <div class="role-grid">
+          <div class="role-person">
+            <div class="role-name">👤 Mirko (M)</div>
+            <select class="role-sel" data-correct="Eigentümer + mittelbarer Besitzer" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Eigentümer + mittelbarer Besitzer</option><option>Weder Eigentümer noch Besitzer</option><option>Nur Eigentümer</option>
+            </select>
+          </div>
+          <div class="role-person">
+            <div class="role-name">👤 Bekannter (B)</div>
+            <select class="role-sel" data-correct="Unmittelbarer Besitzer (Verwahrer), kein Eigentümer" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Eigentümer + Besitzer</option><option>Unmittelbarer Besitzer (Verwahrer), kein Eigentümer</option><option>Mittelbarer Besitzer</option>
+            </select>
+          </div>
+          <div class="role-person">
+            <div class="role-name">👤 Käufer (K)</div>
+            <select class="role-sel" data-correct="Weder Eigentümer noch Besitzer" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Weder Eigentümer noch Besitzer</option><option>Eigentümer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="role-case">
+        <div class="role-case-title">⏱️ Phase 3: Nach dem Verkauf durch B an K</div>
+        <div class="role-grid">
+          <div class="role-person">
+            <div class="role-name">👤 Mirko (M)</div>
+            <select class="role-sel" data-correct="Weder Eigentümer noch Besitzer (gutgläubiger Erwerb wirksam)" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Noch Eigentümer (§ 985 Anspruch)</option><option>Mittelbarer Besitzer</option><option>Weder Eigentümer noch Besitzer (gutgläubiger Erwerb wirksam)</option>
+            </select>
+          </div>
+          <div class="role-person">
+            <div class="role-name">👤 Bekannter (B)</div>
+            <select class="role-sel" data-correct="Weder Eigentümer noch Besitzer – schuldet aber Herausgabe des Erlangten (§ 816)" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Weder Eigentümer noch Besitzer – schuldet aber Herausgabe des Erlangten (§ 816)</option><option>Eigentümer</option><option>Besitzer</option>
+            </select>
+          </div>
+          <div class="role-person">
+            <div class="role-name">👤 Käufer (K)</div>
+            <select class="role-sel" data-correct="Neuer Eigentümer + Besitzer (gutgläubiger Erwerb § 932 BGB)" onchange="checkRole(this)">
+              <option value="">— wählen —</option>
+              <option>Nur Besitzer, kein Eigentümer</option><option>Neuer Eigentümer + Besitzer (gutgläubiger Erwerb § 932 BGB)</option><option>Mittelbarer Besitzer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="checkAllRoles('roleEx1','val-a1')">✓ Alle Antworten prüfen</button>
+      <button class="btn btn-reset" onclick="resetRoles('roleEx1','val-a1')">↺ Zurücksetzen</button>
+    </div>
+    <div class="val-summary" id="val-a1"></div>
+    <div class="info-box" style="margin-top:.8rem"><strong>💡 Erklärung gutgläubiger Erwerb hier:</strong> Das Auto war freiwillig an B übergeben worden (kein Abhandenkommen § 935). K kannte Mirkos Eigentum nicht (gutgläubig § 932 II). Daher erwarb K wirksam das Eigentum gem. §§ 929, 932 BGB → Mirko verliert Eigentum!</div>
+  </div>
+
+  <!-- A2: § 985 gegen Käufer? -->
+  <div class="card">
+    <div class="card-title">📋 Aufgabe A2 – Mirkos erste Frage: Kann er das Auto zurückbekommen? (§ 985 BGB)</div>
+    <div class="q-item" id="a2q1">
+      <div class="q-text">Hat Mirko gegen den Käufer K einen Herausgabeanspruch gem. § 985 BGB?</div>
+      <div class="q-sub">§ 985 BGB: „Der Eigentümer kann von dem Besitzer die Herausgabe der Sache verlangen."</div>
+      <label class="opt" onclick="answerQ('a2q1',false)">Ja – Mirko war Eigentümer, also kann er von jedem Besitzer Herausgabe verlangen.</label>
+      <label class="opt" onclick="answerQ('a2q1',true)">Nein – K hat das Eigentum gutgläubig erworben (§§ 929, 932 BGB), daher ist Mirko nicht mehr Eigentümer. § 985 scheidet aus. ✓</label>
+      <label class="opt" onclick="answerQ('a2q1',false)">Nein – § 985 BGB gilt nur für unbewegliche Sachen (Grundstücke).</label>
+      <div class="q-fb" id="a2q1-fb"></div>
+    </div>
+    <div class="q-item" id="a2q2">
+      <div class="q-text">Welche Norm gibt Mirko stattdessen einen Anspruch gegen den Bekannten B auf Herausgabe des Kaufpreises?</div>
+      <label class="opt" onclick="answerQ('a2q2',false)">§ 823 Abs. 1 BGB</label>
+      <label class="opt" onclick="answerQ('a2q2',false)">§ 433 Abs. 2 BGB</label>
+      <label class="opt" onclick="answerQ('a2q2',true)">§ 816 Abs. 1 Satz 1 BGB ✓</label>
+      <label class="opt" onclick="answerQ('a2q2',false)">§ 985 BGB</label>
+      <div class="q-fb" id="a2q2-fb"></div>
+    </div>
+  </div>
+
+  <!-- A3: Lückentext § 816 -->
+  <div class="card">
+    <div class="card-title">✏️ Aufgabe A3 – Gutachten: Mirkos Anspruch auf 800 € gegen B (§ 816 I S. 1 BGB)</div>
+    <p style="font-size:.85rem;margin-bottom:.5rem">Ergänzen Sie das Gutachten zu Mirkos Anspruch gegen B auf Herausgabe der 800 €.</p>
+
+    <div class="lt-box" id="lt-a3">
+      <p><span class="lt-step-lbl lt-s1">Obersatz</span>
+      M <select class="blank" id="a3b1" data-correct="könnte">
+        <option value="">—</option><option>könnte</option><option>hat</option><option>kann</option>
+      </select> gegen B einen Anspruch auf Herausgabe von 800 € gem. §
+      <select class="blank" id="a3b2" data-correct="816 Abs. 1 S. 1">
+        <option value="">—</option><option>816 Abs. 1 S. 1</option><option>823 Abs. 1</option><option>985</option>
+      </select> BGB haben.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s2">Voraussetzungen</span>
+      Dazu müsste B als
+      <select class="blank" id="a3b3" data-correct="Nichtberechtigter">
+        <option value="">—</option><option>Nichtberechtigter</option><option>Eigentümer</option><option>Gläubiger</option>
+      </select> über den Oldtimer eine
+      <select class="blank" id="a3b4" data-correct="Verfügung">
+        <option value="">—</option><option>Verfügung</option><option>Schenkung</option><option>Klage</option>
+      </select> getroffen haben, die gegenüber M
+      <select class="blank" id="a3b5" data-correct="wirksam">
+        <option value="">—</option><option>wirksam</option><option>unwirksam</option><option>nichtig</option>
+      </select> ist. In diesem Fall schuldet B dem M die Herausgabe des
+      <select class="blank" id="a3b6" data-correct="Erlangten">
+        <option value="">—</option><option>Erlangten</option><option>tatsächlichen Werts</option><option>Schadens</option>
+      </select>.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s3">Subsumtion</span>
+      B war als bloßer Verwahrer kein Eigentümer und damit
+      <select class="blank" id="a3b7" data-correct="nicht berechtigt">
+        <option value="">—</option><option>nicht berechtigt</option><option>berechtigt</option><option>verpflichtet</option>
+      </select>, den Oldtimer zu verkaufen. B übereignete das Fahrzeug an K (Verfügung). Da K das Eigentum
+      <select class="blank" id="a3b8" data-correct="gutgläubig (§ 932 BGB)">
+        <option value="">—</option><option>gutgläubig (§ 932 BGB)</option><option>bösgläubig</option><option>durch Diebstahl</option>
+      </select> erwarb, ist diese Verfügung gegenüber M wirksam. Das durch die Verfügung Erlangte sind die
+      <select class="blank" id="a3b9" data-correct="800 €">
+        <option value="">—</option><option>800 €</option><option>2.000 €</option><option>250 €</option>
+      </select> Kaufpreis.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s4">Ergebnis</span>
+      Da alle Voraussetzungen des § 816 Abs. 1 S. 1 BGB erfüllt sind,
+      <select class="blank" id="a3b10" data-correct="hat">
+        <option value="">—</option><option>hat</option><option>könnte</option><option>wird</option>
+      </select> M gegen B einen Anspruch auf Herausgabe der noch ausstehenden
+      <select class="blank" id="a3b11" data-correct="550 € (800 € abzgl. 250 €)">
+        <option value="">—</option><option>550 € (800 € abzgl. 250 €)</option><option>2.000 €</option><option>800 €</option>
+      </select>.</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="validateLT('a3',11)">✓ Prüfen</button>
+      <button class="btn btn-outline" onclick="toggleSol('sol-a3',this)">📄 Musterlösung</button>
+      <button class="btn btn-reset" onclick="resetLT('a3')">↺ Zurücksetzen</button>
+    </div>
+    <div class="val-summary" id="val-a3"></div>
+    <div class="sol-box" id="sol-a3">
+      <div class="sol-step s1"><div class="sol-lbl">Obersatz</div>M <strong>könnte</strong> gegen B einen Anspruch auf Herausgabe von 800 € gem. § <strong>816 Abs. 1 S. 1</strong> BGB haben.</div>
+      <div class="sol-step s2"><div class="sol-lbl">Voraussetzungen</div>B müsste als <strong>Nichtberechtigter</strong> eine <strong>Verfügung</strong> getroffen haben, die gegenüber M <strong>wirksam</strong> ist. In diesem Fall schuldet B die Herausgabe des <strong>Erlangten</strong>.</div>
+      <div class="sol-step s3"><div class="sol-lbl">Subsumtion</div>B war als Verwahrer <strong>nicht berechtigt</strong>, das Auto zu verkaufen. K erwarb das Eigentum <strong>gutgläubig (§ 932 BGB)</strong> – Verfügung gegenüber M wirksam. Das Erlangte: <strong>800 €</strong> Kaufpreis.</div>
+      <div class="sol-step s4"><div class="sol-lbl">Ergebnis</div>M <strong>hat</strong> gegen B einen Anspruch auf Herausgabe von <strong>550 € (800 € abzgl. 250 €)</strong> (B hatte bereits 250 € gezahlt).</div>
+    </div>
+    <div class="warn-box" style="margin-top:.5rem"><strong>⚠️ Frage 3 – Kann Mirko die vollen 2.000 € verlangen?</strong> Über § 816 BGB nur 800 € (das Erlangte). Für die restlichen 1.200 € bräuchte Mirko einen § 823 BGB-Anspruch – der erfordert aber Verschulden (Vorsatz/Fahrlässigkeit). Hier würde man prüfen: Hat B fahrlässig gehandelt? (Ja – er wusste, dass das Auto nicht ihm gehört → Vorsatz!).</div>
+  </div>
+
+
+  <!-- Zusammenhang M2 -->
+  <div class="card" style="border-left:4px solid var(--a1);background:var(--a1l)">
+    <div class="card-title" style="color:var(--a1)">🔗 Neues Szenario – § 816 Abs. 1 Satz 2 BGB (Unentgeltliche Verfügung)</div>
+    <p style="font-size:.86rem;line-height:1.9">In Fall M1 wurde die Sache <em>verkauft</em> (entgeltlich) – deshalb musste der Bekannte (Nichtberechtigte) den Kaufpreis herausgeben. In Fall M2 wird die Sache <em>verschenkt</em> (unentgeltlich). Das ändert die Rechtslage erheblich:</p>
+    <ul style="font-size:.85rem;padding-left:1.3rem;line-height:2;margin-top:.4rem">
+      <li>Der Nichtberechtigte (Kollege) hat nichts erlangt → gegen ihn hilft § 816 I S. 1 nicht.</li>
+      <li>§ 816 I S. 2 BGB richtet sich deshalb direkt gegen den <strong>Beschenkten</strong> – auch wenn dieser völlig gutgläubig war.</li>
+      <li>Der Grund: Wer etwas <em>kostenlos</em> bekommt, soll nicht auf Kosten des Eigentümers bereichert bleiben.</li>
+    </ul>
+  </div>
+
+  <!-- M2: DER HUND -->
+  <div class="section-head sh-a1">🐕 Fall M2 – Wem gehört der Hund?</div>
+  <div class="card">
+    <div class="material-label">Materialtext M2</div>
+    <div class="sv-box">
+      <strong>Sachverhalt:</strong> Während eines Urlaubs geben Sie Ihren Hund bei einem Kollegen in Pension. Als Sie zurückkommen, erfahren Sie: Der Kollege hat den Hund seiner Nichte <strong>geschenkt</strong>, weil er ihm „auf die Nerven ging". Die Nichte weiß nicht, dass der Hund Ihnen gehört, und will ihn behalten.
+    </div>
+    <div class="frage-box">❓ <strong>Frage M2:</strong> Darf die Nichte den geschenkten Hund behalten? Wem gehört der Hund rechtlich?</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Aufgaben zu Fall M2</div>
+
+    <div class="q-item" id="m2q1">
+      <div class="q-text">A4: Wer ist nach dem Schenken des Hundes Eigentümer?</div>
+      <label class="opt" onclick="answerQ('m2q1',false)">Sie – weil der Kollege die Schenkung ohne Erlaubnis vorgenommen hat, ist sie nichtig.</label>
+      <label class="opt" onclick="answerQ('m2q1',true)">Die Nichte – sie hat das Eigentum gutgläubig gem. §§ 929, 932 BGB durch Schenkung erworben. ✓</label>
+      <label class="opt" onclick="answerQ('m2q1',false)">Der Kollege – er hat den Hund nur verschenkt, aber das Eigentum behalten.</label>
+      <div class="q-fb" id="m2q1-fb"></div>
+    </div>
+
+    <div class="q-item" id="m2q2">
+      <div class="q-text">A5: Warum können Sie keinen Anspruch aus § 985 BGB gegen die Nichte geltend machen?</div>
+      <label class="opt" onclick="answerQ('m2q2',false)">Weil § 985 BGB nur für Grundstücke gilt, nicht für Tiere.</label>
+      <label class="opt" onclick="answerQ('m2q2',true)">Weil Sie durch den gutgläubigen Erwerb der Nichte (§§ 929, 932 BGB) Ihr Eigentum verloren haben. § 985 setzt voraus, dass Sie noch Eigentümer sind. ✓</label>
+      <label class="opt" onclick="answerQ('m2q2',false)">Weil Sie den Hund freiwillig beim Kollegen gelassen haben.</label>
+      <div class="q-fb" id="m2q2-fb"></div>
+    </div>
+
+    <div class="q-item" id="m2q3">
+      <div class="q-text">A6: Haben Sie trotzdem einen Anspruch auf Herausgabe des Hundes gegen die Nichte? Welche Norm greift?</div>
+      <label class="opt" onclick="answerQ('m2q3',false)">Nein – nach dem gutgläubigen Erwerb ist der Fall erledigt. Die Nichte darf den Hund behalten.</label>
+      <label class="opt" onclick="answerQ('m2q3',true)">Ja – § 816 Abs. 1 Satz 2 BGB: Bei unentgeltlicher Verfügung muss der Beschenkte (Nichte) das Erlangte (den Hund) herausgeben. ✓</label>
+      <label class="opt" onclick="answerQ('m2q3',false)">Ja – § 823 Abs. 1 BGB: Der Kollege hat Ihr Eigentum verletzt und muss Schadensersatz zahlen.</label>
+      <div class="q-fb" id="m2q3-fb"></div>
+    </div>
+
+    <div class="card" style="margin-top:.8rem;border-left:4px solid var(--a2)">
+      <div class="card-title">💬 Aufgabe A7 – Diskussion</div>
+      <div class="disc-box"><strong>„Zeigen Sie anhand eines selbst gewählten Beispiels die Intentionen des Gesetzgebers bei der Installation des § 816 Abs. 1 S. 2 BGB."</strong></div>
+      <p style="font-size:.86rem;margin-top:.7rem">Denken Sie an folgende Leitfragen:</p>
+      <ul style="font-size:.85rem;padding-left:1.2rem;margin-top:.4rem;line-height:1.9">
+        <li>Warum sollte die unentgeltlich erwerbende Person (Nichte) benachteiligt werden?</li>
+        <li>Ist es „gerecht", dass die Nichte etwas zurückgeben muss, was sie gutgläubig bekommen hat?</li>
+        <li>Wie schützt § 816 I S. 2 den ursprünglichen Eigentümer?</li>
+      </ul>
+      <button class="btn btn-outline" style="margin-top:.7rem" onclick="toggleSol('sol-a7',this)">💡 Lösungshinweis anzeigen</button>
+      <div class="sol-box" id="sol-a7">
+        <p style="font-size:.86rem;line-height:1.8"><strong>Intention des Gesetzgebers:</strong> Wer eine Sache <em>kostenlos</em> bekommt, hat kein schützenswertes wirtschaftliches Interesse, sie zu behalten. Der ursprüngliche Eigentümer hat dagegen durch die unentgeltliche Weitergabe einen Verlust erlitten, ohne dafür entschädigt zu werden. Daher legt § 816 I S. 2 die Rückgabepflicht dem Beschenkten auf – auch ohne Verschulden.</p>
+        <p style="font-size:.85rem;line-height:1.8;margin-top:.5rem"><strong>Eigenes Beispiel:</strong> A leiht B sein Fahrrad. B verschenkt das Fahrrad an C. C wusste nicht, dass das Fahrrad A gehört. A hat keinen § 985-Anspruch gegen C (C ist gutgläubiger Eigentümer). Aber: A kann von C gem. § 816 I S. 2 BGB die Herausgabe des Fahrrads verlangen, weil C es unentgeltlich erworben hat. C hat auf Kosten des A profitiert, ohne eine Gegenleistung zu erbringen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ TAB 3: 3.2.3 Fälle M1-M3 ════════════════════════════════ -->
+<section id="tab-t323a" class="tab-content">
+  <div class="card">
+    <div class="card-title">🎨 3.2.3 – Gutgläubiger Eigentumserwerb: Wenn der Verkäufer kein Eigentümer ist</div>
+    <div class="info-box">Lernziel: Sie unterscheiden Situationen, in denen ein gutgläubiger Erwerb möglich ist, von solchen, bei denen § 935 BGB den Erwerb ausschließt. Sie wenden §§ 929, 932, 935 BGB auf konkrete Fälle an.</div>
+  </div>
+
+  <!-- Prüfschema kompakt -->
+  <div class="card">
+    <div class="card-title">🔑 Prüfschema: Gutgläubiger Eigentumserwerb</div>
+    <div class="timeline">
+      <div class="tl-step">
+        <div class="tl-dot" style="background:var(--s1)">1</div>
+        <div class="tl-content"><strong>§ 929 BGB:</strong> Einigung + Übergabe? (Grundvoraussetzung)</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot" style="background:var(--s2)">2</div>
+        <div class="tl-content"><strong>§ 935 BGB:</strong> Ist die Sache abhandengekommen? → Wenn ja: KEIN gutgläubiger Erwerb möglich!</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot" style="background:var(--s3)">3</div>
+        <div class="tl-content"><strong>§ 932 Abs. 2 BGB:</strong> War der Erwerber bösgläubig oder grob fahrlässig? → Wenn ja: KEIN gutgläubiger Erwerb!</div>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot" style="background:var(--s4)">✓</div>
+        <div class="tl-content"><strong>Ergebnis:</strong> Wenn 1 = ja, 2 = nein, 3 = nein → Gutgläubiger Erwerb wirksam!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M1: KUNSTHÄNDLER -->
+  <div class="section-head sh-a2">🖼️ Fall M1 – Der Kunsthändler und das Gemälde</div>
+  <div class="card">
+    <div class="material-label">Materialtext M1</div>
+    <div class="sv-box">
+      <strong>Sachverhalt:</strong> Antonia (A) leiht dem Kunsthändler Karl (K) das Gemälde „Die Versuchung", damit K es auf einer Ausstellung zeigen kann. K verkauft das Gemälde anschließend für <strong>10.000 €</strong> an die gutgläubige Käuferin Birgit (B), die nichts von Antonias Eigentümerstellung weiß.
+    </div>
+    <div class="frage-box">❓ <strong>Frage:</strong> Erwirbt Birgit das Eigentum am Gemälde?</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 Aufgabe M1 – Entscheidungsbaum ausfüllen</div>
+    <p style="font-size:.85rem;margin-bottom:.7rem">Wählen Sie für jeden Prüfschritt die richtige Antwort. Der Baum führt Sie zum Ergebnis.</p>
+
+    <div class="dt-node" style="background:var(--s1);color:#fff;border-color:var(--s1)">⬤ Schritt 1: Sind § 929-Voraussetzungen erfüllt? (Einigung + Übergabe)</div>
+    <div class="q-item" id="dt1s1">
+      <label class="opt" onclick="answerQ('dt1s1',true)">Ja – K und B haben sich über den Übergang geeinigt und B hat das Gemälde. ✓</label>
+      <label class="opt" onclick="answerQ('dt1s1',false)">Nein – K ist kein Eigentümer, daher kann er keine Einigung treffen.</label>
+      <div class="q-fb" id="dt1s1-fb"></div>
+    </div>
+
+    <div class="dt-node" style="background:var(--s2);color:#fff;border-color:var(--s2)">⬤ Schritt 2: Ist das Gemälde abhandengekommen (§ 935 BGB)?</div>
+    <div class="q-item" id="dt1s2">
+      <label class="opt" onclick="answerQ('dt1s2',false)">Ja – Antonia hat das Gemälde verloren/wurde gestohlen, daher ist § 935 anwendbar.</label>
+      <label class="opt" onclick="answerQ('dt1s2',true)">Nein – Antonia hat das Gemälde freiwillig an K verliehen. Freiwillige Übergabe = kein Abhandenkommen. ✓</label>
+      <div class="q-fb" id="dt1s2-fb"></div>
+    </div>
+
+    <div class="dt-node" style="background:var(--s3);color:#fff;border-color:var(--s3)">⬤ Schritt 3: War Birgit bösgläubig (§ 932 Abs. 2 BGB)?</div>
+    <div class="q-item" id="dt1s3">
+      <label class="opt" onclick="answerQ('dt1s3',false)">Ja – sie hätte fragen müssen, ob K das Bild verkaufen darf.</label>
+      <label class="opt" onclick="answerQ('dt1s3',true)">Nein – der Sachverhalt sagt: B ist gutgläubig und weiß nichts von Antonias Eigentümerstellung. Keine grobe Fahrlässigkeit erkennbar. ✓</label>
+      <div class="q-fb" id="dt1s3-fb"></div>
+    </div>
+
+    <div class="dt-node" style="background:var(--s4);color:#fff;border-color:var(--s4)">⬤ Ergebnis</div>
+    <div class="q-item" id="dt1s4">
+      <label class="opt" onclick="answerQ('dt1s4',true)">Birgit erwirbt das Eigentum am Gemälde gutgläubig gem. §§ 929, 932 BGB. ✓</label>
+      <label class="opt" onclick="answerQ('dt1s4',false)">Antonia bleibt Eigentümerin – K war nicht berechtigt zu verkaufen.</label>
+      <div class="q-fb" id="dt1s4-fb"></div>
+    </div>
+
+    <div class="info-box" style="margin-top:.6rem"><strong>Was passiert mit Antonia?</strong> Antonia hat gegen K einen Anspruch auf Herausgabe des Kaufpreises (10.000 €) gem. § 816 Abs. 1 S. 1 BGB. Gegen Birgit hat sie keinen Anspruch mehr (kein § 985, kein § 816 I S. 2, weil entgeltlicher Erwerb).</div>
+  </div>
+
+  <!-- M2: ASTRID / NOTEBOOK -->
+  <div class="section-head sh-a2">💻 Fall M2 – Das Notebook</div>
+  <div class="card">
+    <div class="material-label">Materialtext M2</div>
+    <div class="sv-box">
+      <strong>Sachverhalt:</strong> Simon (S) leiht seinem Bruder Tobias (T) sein Notebook. T leiht das Notebook an seinen Bekannten Felix (F). F verkauft das Notebook für 400 € an Astrid (A). Astrid zahlt den Preis und nimmt das Notebook mit. Sie geht davon aus, dass Felix der Eigentümer ist.
+    </div>
+    <div class="frage-box">❓ <strong>Frage:</strong> Hat Astrid das Eigentum am Notebook erworben? Prüfen Sie §§ 929, 932, 935 BGB.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✏️ Aufgabe M2 – Lückentext Gutachten</div>
+    <div class="lt-box" id="lt-m2">
+      <p><span class="lt-step-lbl lt-s1">Obersatz</span>
+      A <select class="blank" id="m2b1" data-correct="könnte">
+        <option value="">—</option><option>könnte</option><option>hat</option><option>wird</option>
+      </select> das Eigentum am Notebook gem. §§ 929,
+      <select class="blank" id="m2b2" data-correct="932">
+        <option value="">—</option><option>932</option><option>935</option><option>985</option>
+      </select> BGB erworben haben.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s2">Voraussetzungen</span>
+      Erforderlich: (1) Einigung und Übergabe (§ 929), (2) kein
+      <select class="blank" id="m2b3" data-correct="Abhandenkommen (§ 935)">
+        <option value="">—</option><option>Abhandenkommen (§ 935)</option><option>Kaufvertrag (§ 433)</option><option>Schadensersatz (§ 823)</option>
+      </select>, (3) Gutgläubigkeit (§ 932 II): kein Wissen oder grobe
+      <select class="blank" id="m2b4" data-correct="Fahrlässigkeit">
+        <option value="">—</option><option>Fahrlässigkeit</option><option>Absicht</option><option>Irrtum</option>
+      </select>.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s3">Subsumtion</span>
+      F und A haben sich über den Eigentumsübergang geeinigt und A hat das Notebook erhalten (§
+      <select class="blank" id="m2b5" data-correct="929">
+        <option value="">—</option><option>929</option><option>932</option><option>433</option>
+      </select> erfüllt). Das Notebook wurde von S
+      <select class="blank" id="m2b6" data-correct="freiwillig">
+        <option value="">—</option><option>freiwillig</option><option>gestohlen</option><option>unfreiwillig</option>
+      </select> an T verliehen → kein Abhandenkommen i.S.v. § 935. A wusste laut Sachverhalt nicht, dass Felix kein Eigentümer ist →
+      <select class="blank" id="m2b7" data-correct="gutgläubig">
+        <option value="">—</option><option>gutgläubig</option><option>bösgläubig</option><option>fahrlässig</option>
+      </select>. Grobe Fahrlässigkeit ist nicht ersichtlich.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s4">Ergebnis</span>
+      A hat das Eigentum am Notebook gem. §§ 929,
+      <select class="blank" id="m2b8" data-correct="932">
+        <option value="">—</option><option>932</option><option>935</option><option>816</option>
+      </select> BGB
+      <select class="blank" id="m2b9" data-correct="gutgläubig erworben">
+        <option value="">—</option><option>gutgläubig erworben</option><option>nicht erworben</option><option>gutgläubig verloren</option>
+      </select>. Simon (S) hat keinen Herausgabeanspruch gegen A.</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="validateLT('m2',9)">✓ Prüfen</button>
+      <button class="btn btn-outline" onclick="toggleSol('sol-m2',this)">📄 Musterlösung</button>
+      <button class="btn btn-reset" onclick="resetLT('m2')">↺ Zurücksetzen</button>
+    </div>
+    <div class="val-summary" id="val-m2"></div>
+    <div class="sol-box" id="sol-m2">
+      <div class="sol-step s1"><div class="sol-lbl">Obersatz</div>A <strong>könnte</strong> das Eigentum am Notebook gem. §§ 929, <strong>932</strong> BGB erworben haben.</div>
+      <div class="sol-step s2"><div class="sol-lbl">Voraussetzungen</div>Erforderlich: (1) Einigung + Übergabe, (2) kein <strong>Abhandenkommen (§ 935)</strong>, (3) keine grobe <strong>Fahrlässigkeit</strong>.</div>
+      <div class="sol-step s3"><div class="sol-lbl">Subsumtion</div>§ <strong>929</strong> erfüllt (Einigung + Übergabe). Notebook wurde <strong>freiwillig</strong> an T verliehen → kein § 935. A ist <strong>gutgläubig</strong>, keine grobe Fahrlässigkeit erkennbar.</div>
+      <div class="sol-step s4"><div class="sol-lbl">Ergebnis</div>A hat das Eigentum gem. §§ 929, <strong>932</strong> BGB <strong>gutgläubig erworben</strong>.</div>
+    </div>
+  </div>
+
+  <!-- M3: SAMIR / KOPFHÖRER -->
+  <div class="section-head sh-a2">🎧 Fall M3 – Die billigen Kopfhörer</div>
+  <div class="card" style="border-left:4px solid var(--a2);background:var(--a2l)">
+    <div class="card-title" style="color:var(--a2)">🔗 Was ist hier anders als in M1 und M2?</div>
+    <p style="font-size:.86rem;line-height:1.9">In den Fällen M1 und M2 wurde der gutgläubige Erwerb jeweils <strong>bejaht</strong> – weil die Sache freiwillig aus der Hand gegeben wurde (Leihe). In Fall M3 gibt es gleich <strong>zwei Hindernisse</strong>:</p>
+    <ul style="font-size:.85rem;padding-left:1.3rem;line-height:2;margin-top:.3rem">
+      <li><strong>§ 935 BGB (Abhandenkommen):</strong> Wurde die Sache gestohlen oder verloren, ist gutgläubiger Erwerb ausgeschlossen – egal wie gutgläubig der Käufer war.</li>
+      <li><strong>§ 932 Abs. 2 BGB (Grobe Fahrlässigkeit):</strong> Selbst wenn § 935 nicht greifen würde – ein Käufer, der offensichtliche Warnsignale ignoriert (z.B. ein Schnäppchenpreis, der weit unter dem Marktpreis liegt), handelt grob fahrlässig und erwirbt kein Eigentum.</li>
+    </ul>
+    <div class="warn-box" style="margin-top:.6rem"><strong>Prüfhinweis Grobe Fahrlässigkeit:</strong> Das Gericht prüft immer die <em>Gesamtumstände</em>. Ein ungewöhnlich niedriger Preis allein reicht oft aus. Hier: 40 € statt 150 € = 73 % Rabatt → Das hätte jeden sorgfältigen Käufer misstrauisch machen müssen!</div>
+  </div>
+  <div class="card">
+    <div class="material-label">Materialtext M3</div>
+    <div class="sv-box">
+      <strong>Sachverhalt:</strong> Samir (S) kauft online Kopfhörer für <strong>40 €</strong>, obwohl der normale Marktpreis bei 150 € liegt (= 73 % unter Marktpreis!). Der Verkäufer (V) behauptet, er verkaufe preisgünstig aus seiner Privatkollektion. Samir freut sich über das vermeintliche Schnäppchen und fragt nicht nach Belegen oder Quittungen. Später stellt sich heraus: Die Kopfhörer wurden kurz zuvor aus einem Elektrogeschäft gestohlen. Gegen V laufen Ermittlungen wegen Diebstahl.
+    </div>
+    <div class="frage-box">❓ <strong>Frage:</strong> Hat Samir das Eigentum an den Kopfhörern erworben? Prüfen Sie <em>beide</em> Hindernisse: § 935 BGB und § 932 Abs. 2 BGB.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 Aufgabe M3 – Zwei Prüfungsprobleme identifizieren</div>
+    <div class="q-item" id="m3q1">
+      <div class="q-text">Problem 1: Gilt § 935 BGB? Sind die Kopfhörer „abhandengekommen"?</div>
+      <label class="opt" onclick="answerQ('m3q1',true)">Ja – die Kopfhörer wurden gestohlen. Beim Diebstahl verliert der Eigentümer den Besitz unfreiwillig → abhandengekommen i.S.v. § 935 BGB. ✓</label>
+      <label class="opt" onclick="answerQ('m3q1',false)">Nein – es war ein Online-Kauf, also freiwillige Übergabe durch V an S.</label>
+      <label class="opt" onclick="answerQ('m3q1',false)">Nein – § 935 gilt nur bei Verlust, nicht bei Diebstahl.</label>
+      <div class="q-fb" id="m3q1-fb"></div>
+    </div>
+    <div class="q-item" id="m3q2">
+      <div class="q-text">Problem 2 (hilfsweise): Wäre § 935 nicht anwendbar – wäre Samir trotzdem kein gutgläubiger Erwerber?</div>
+      <label class="opt" onclick="answerQ('m3q2',true)">Ja – der Preis (40 € statt 150 €) ist so ungewöhnlich günstig, dass ein besonnener Käufer hätte stutzig werden müssen. Samir handelte grob fahrlässig i.S.v. § 932 Abs. 2 BGB → kein gutgläubiger Erwerb. ✓</label>
+      <label class="opt" onclick="answerQ('m3q2',false)">Nein – Samir hat dem Verkäufer geglaubt. Das reicht für Gutgläubigkeit aus.</label>
+      <label class="opt" onclick="answerQ('m3q2',false)">Samir hätte nur bösgläubig sein müssen (positives Wissen), grobe Fahrlässigkeit reicht nicht aus.</label>
+      <div class="q-fb" id="m3q2-fb"></div>
+    </div>
+    <div class="q-item" id="m3q3">
+      <div class="q-text">Ergebnis: Hat Samir das Eigentum an den Kopfhörern erworben?</div>
+      <label class="opt" onclick="answerQ('m3q3',true)">Nein – weder aus § 935-Sicht (abhandengekommen) noch aus § 932 II-Sicht (grobe Fahrlässigkeit). Das Eigentum verbleibt beim Elektrogeschäft. ✓</label>
+      <label class="opt" onclick="answerQ('m3q3',false)">Ja – Samir hat gutgläubig und für eine angemessene Gegenleistung erworben.</label>
+      <div class="q-fb" id="m3q3-fb"></div>
+    </div>
+
+    <div class="card" style="margin-top:.8rem;border-left:4px solid var(--a2)">
+      <div class="card-title">💬 Vergleich der drei Fälle – Tabellenübersicht</div>
+      <div style="overflow-x:auto;margin-top:.5rem">
+        <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+          <thead>
+            <tr style="background:var(--a2);color:#fff">
+              <th style="padding:.5rem .7rem;text-align:left">Fall</th>
+              <th style="padding:.5rem .7rem;text-align:center">§ 929 erfüllt?</th>
+              <th style="padding:.5rem .7rem;text-align:center">§ 935 (abh.-gekommen)?</th>
+              <th style="padding:.5rem .7rem;text-align:center">§ 932 II (gutgläubig)?</th>
+              <th style="padding:.5rem .7rem;text-align:center">Gutgl. Erwerb?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#f8f9fa">
+              <td style="padding:.5rem .7rem"><strong>M1 Gemälde (Birgit)</strong></td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✓ Ja</td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✗ Nein (freiwillig)</td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✓ Gutgläubig</td>
+              <td style="padding:.5rem .7rem;text-align:center"><strong style="color:green">✓ JA</strong></td>
+            </tr>
+            <tr>
+              <td style="padding:.5rem .7rem"><strong>M2 Notebook (Astrid)</strong></td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✓ Ja</td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✗ Nein (freiwillig)</td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✓ Gutgläubig</td>
+              <td style="padding:.5rem .7rem;text-align:center"><strong style="color:green">✓ JA</strong></td>
+            </tr>
+            <tr style="background:#f8f9fa">
+              <td style="padding:.5rem .7rem"><strong>M3 Kopfhörer (Samir)</strong></td>
+              <td style="padding:.5rem .7rem;text-align:center;color:green">✓ Ja</td>
+              <td style="padding:.5rem .7rem;text-align:center;color:red">✓ JA (gestohlen!)</td>
+              <td style="padding:.5rem .7rem;text-align:center;color:red">✗ Grob fahrlässig</td>
+              <td style="padding:.5rem .7rem;text-align:center"><strong style="color:red">✗ NEIN</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ TAB 4: 3.2.3 Vertiefung M4-M8 ════════════════════════════════ -->
+<section id="tab-t323b" class="tab-content">
+  <div class="card">
+    <div class="card-title">🚗 3.2.3 – Vertiefung: Reale Rechtsprechung</div>
+    <div class="info-box">Lernziel: Sie wenden die gelernten Normen auf authentische BGH-Fälle an und erkennen, wie das Gericht bei grober Fahrlässigkeit und freiwilligem Besitzverlust entscheidet.</div>
+  </div>
+
+  <!-- WOHNMOBIL M4-M6 -->
+  <div class="section-head sh-a2">🚐 Fälle M4–M6: Das Wohnmobil-Urteil (BGH)</div>
+  <div class="card" style="border-left:4px solid var(--a2);background:var(--a2l)">
+    <div class="card-title" style="color:var(--a2)">🔗 Von der Theorie zur BGH-Praxis – Freiwilliger Besitzverlust als Schlüsselfrage</div>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.5rem">Diese Fälle stammen aus echten BGH-Urteilen. Sie zeigen: Die Grenze zwischen <strong>„abhandengekommen" (§ 935)</strong> und <strong>freiwilligem Besitzverlust</strong> ist entscheidend für den gutgläubigen Erwerb.</p>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.3rem"><strong>Kernfrage:</strong> Hat der Eigentümer die Sache freiwillig aus der Hand gegeben – auch wenn er dabei getäuscht wurde?</p>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem">
+      <div style="flex:1;min-width:200px;background:#fff;border-radius:.5rem;padding:.6rem .9rem;border:1px solid #99f6e4">
+        <strong style="color:#0d9488">Freiwillig (kein § 935)</strong><br>
+        <span style="font-size:.83rem">→ Leihe, Verwahrung, Probefahrt, Miete<br>→ Gutgläubiger Erwerb nach § 932 möglich</span>
+      </div>
+      <div style="flex:1;min-width:200px;background:#fff;border-radius:.5rem;padding:.6rem .9rem;border:1px solid #fca5a5">
+        <strong style="color:#dc2626">Abhandengekommen (§ 935)</strong><br>
+        <span style="font-size:.83rem">→ Diebstahl, Verlust, Entwendung<br>→ Kein gutgläubiger Erwerb möglich!</span>
+      </div>
+    </div>
+    <p style="font-size:.84rem;color:#6b7280;margin-top:.6rem;font-style:italic">Entscheidend ist der <strong>Wille</strong> des Eigentümers im Moment der Übergabe – nicht das Ergebnis der Handlung.</p>
+  </div>
+  <div class="card">
+    <div class="material-label">Materialtext M4 – Sachverhalt</div>
+    <div class="sv-box">
+      <strong>Sachverhalt (vereinfacht nach BGH):</strong><br>
+      Familie Hansen (H) kauft ein Wohnmobil von Verkäufer V. V hatte das Wohnmobil zuvor von einem Dieb D erworben, der es dem Eigentümer E bei einer <strong>fingierten Probefahrt</strong> weggefahren hatte: E hatte D den Fahrzeugschlüssel und das Fahrzeug <em>freiwillig</em> zur Probefahrt überlassen – in dem Glauben, D wolle das Fahrzeug tatsächlich kaufen. D gab das Fahrzeug aber nicht zurück. V und Familie H wissen von all dem nichts. H kauft gutgläubig beim Händler V.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Aufgabe M4 – Die entscheidende Frage: Probefahrt = freiwilliger Besitzverlust?</div>
+    <div class="q-item" id="wm1">
+      <div class="q-text">Hat E das Wohnmobil „freiwillig" aus der Hand gegeben (kein § 935 BGB)?</div>
+      <label class="opt" onclick="answerQ('wm1',true)">Ja – E hat D den Schlüssel gegeben und ihn fahren lassen. Das war eine freiwillige Überlassung → kein Abhandenkommen i.S.v. § 935. ✓</label>
+      <label class="opt" onclick="answerQ('wm1',false)">Nein – D hat das Fahrzeug gestohlen, also ist es abhandengekommen.</label>
+      <label class="opt" onclick="answerQ('wm1',false)">Ja – aber das spielt keine Rolle, weil D ein Dieb ist.</label>
+      <div class="q-fb" id="wm1-fb"></div>
+    </div>
+    <div class="q-item" id="wm2">
+      <div class="q-text">Konsequenz: Kann die Familie Hansen das Wohnmobil gutgläubig erwerben?</div>
+      <label class="opt" onclick="answerQ('wm2',true)">Ja – da kein § 935 greift (freiwillige Überlassung bei Probefahrt) und Familie H gutgläubig ist, erwirbt sie das Eigentum gem. §§ 929, 932 BGB. ✓</label>
+      <label class="opt" onclick="answerQ('wm2',false)">Nein – bei einem Fahrzeugkauf muss man immer prüfen, ob der Verkäufer Eigentümer ist.</label>
+      <div class="q-fb" id="wm2-fb"></div>
+    </div>
+    <div class="warn-box" style="margin-top:.5rem"><strong>⚠️ Wichtiger Grundsatz:</strong> Freiwillige Überlassung (auch Täuschung über den Zweck) = kein Abhandenkommen i.S.d. § 935 BGB. E wollte D das Fahrzeug übergeben, auch wenn er über die Absichten getäuscht wurde. Der BGH bestätigte: Familie Hansen erwirbt gutgläubig!</div>
+  </div>
+
+  <div class="card">
+    <div class="material-label">Materialtext M5 – Gutachten-Aufgabe</div>
+    <div class="card-title">✏️ Aufgabe M5 – Eigener Gutachtenstil: Schreibaufgabe</div>
+    <div class="disc-box">
+      <strong>Aufgabenstellung:</strong> Erstellen Sie ein vollständiges Gutachten (OVSE) zu folgender Frage:<br>
+      „Hat die Familie Hansen das Eigentum am Wohnmobil gutgläubig gem. §§ 929, 932 BGB erworben?"
+    </div>
+    <button class="btn btn-outline" style="margin-top:.7rem" onclick="toggleSol('sol-m5',this)">📄 Musterlösung anzeigen</button>
+    <div class="sol-box" id="sol-m5">
+      <div class="sol-step s1"><div class="sol-lbl">Obersatz</div>Familie H könnte das Eigentum am Wohnmobil von V gem. §§ 929, 932 BGB gutgläubig erworben haben.</div>
+      <div class="sol-step s2"><div class="sol-lbl">Voraussetzungen</div>Dazu müssten folgende Voraussetzungen vorliegen: (1) Einigung und Übergabe nach § 929 BGB, (2) die Sache darf nicht abhandengekommen sein (§ 935 BGB), (3) H müsste gutgläubig gewesen sein, d.h. sie dürfte weder gewusst haben noch grob fahrlässig darüber hinweggegangen sein, dass V nicht Eigentümer ist (§ 932 Abs. 2 BGB).</div>
+      <div class="sol-step s3"><div class="sol-lbl">Subsumtion</div>(1) H und V haben sich über den Eigentumsübergang geeinigt und V hat das Wohnmobil an H übergeben – § 929 ist erfüllt. (2) E hatte D das Wohnmobil zur Probefahrt freiwillig überlassen (Schlüssel + Fahrzeug). Auch wenn D täuschte, handelte es sich nicht um einen willenswidrigen Verlust. § 935 BGB greift daher nicht. (3) Laut Sachverhalt weiß H nichts von der betrügerischen Herkunft des Fahrzeugs; grobe Fahrlässigkeit ist nicht ersichtlich – H ist gutgläubig i.S.v. § 932 Abs. 2 BGB.</div>
+      <div class="sol-step s4"><div class="sol-lbl">Ergebnis</div>Da alle Voraussetzungen erfüllt sind, hat die Familie Hansen das Eigentum am Wohnmobil gutgläubig gem. §§ 929, 932 BGB erworben. E hat keinen Herausgabeanspruch gem. § 985 BGB gegen H.</div>
+    </div>
+  </div>
+
+  <!-- SPORTWAGEN M7-M8 -->
+  <div class="card" style="border-left:4px solid var(--a2);background:var(--a2l)">
+    <div class="card-title" style="color:var(--a2)">🔗 Vom Wohnmobil zum Sportwagen: Wenn gutgläubiger Erwerb SCHEITERT</div>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.5rem">Im Wohnmobil-Fall (M4–M6) wurde der gutgläubige Erwerb <strong>bejaht</strong>: freiwillige Überlassung (Probefahrt) → kein Abhandenkommen → gutgläubiger Erwerb möglich.</p>
+    <p style="font-size:.86rem;line-height:1.9;margin-bottom:.5rem">Im Sportwagen-Fall (M7–M8) ist das anders: Hier scheitert der Erwerb an <strong>§ 932 Abs. 2 BGB (grobe Fahrlässigkeit)</strong>. Der BGH hat entschieden, dass ein Käufer, der mehrere eindeutige Warnsignale ignoriert, nicht als gutgläubig gilt.</p>
+    <p style="font-size:.86rem;font-weight:600;margin-bottom:.3rem">Typische Warnsignale für grobe Fahrlässigkeit beim Fahrzeugkauf:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;margin-top:.4rem;font-size:.83rem">
+      <div style="background:#fff;border-radius:.4rem;padding:.5rem .7rem;border:1px solid #99f6e4">🕐 <strong>Ungewöhnliche Uhrzeit</strong><br>Kauf nachts / zu unüblichen Zeiten</div>
+      <div style="background:#fff;border-radius:.4rem;padding:.5rem .7rem;border:1px solid #99f6e4">📍 <strong>Unüblicher Ort</strong><br>Imbiss, Tankstelle, Parkplatz statt Händler</div>
+      <div style="background:#fff;border-radius:.4rem;padding:.5rem .7rem;border:1px solid #99f6e4">💰 <strong>Zu niedriger Preis</strong><br>Deutlich unter Marktwert ohne Erklärung</div>
+      <div style="background:#fff;border-radius:.4rem;padding:.5rem .7rem;border:1px solid #99f6e4">📄 <strong>Fehlende/gefälschte Papiere</strong><br>Kein Fahrzeugbrief oder gefälschte Dokumente</div>
+      <div style="background:#fff;border-radius:.4rem;padding:.5rem .7rem;border:1px solid #99f6e4">👤 <strong>Unbekannter Verkäufer</strong><br>Kein nachprüfbarer Händler</div>
+      <div style="background:#fff;border-radius:.4rem;padding:.5rem .7rem;border:1px solid #99f6e4">💵 <strong>Barzahlung hoher Beträge</strong><br>Unüblich bei legitimen Fahrzeuggeschäften</div>
+    </div>
+  </div>
+  <div class="section-head sh-a2">🏎️ Fälle M7–M8: Der Sportwagen-Fall (BGH)</div>
+  <div class="card">
+    <div class="material-label">Materialtext M7</div>
+    <div class="sv-box">
+      <strong>Sachverhalt (nach BGH, vereinfacht):</strong><br>
+      Kläger (K), spanischer Staatsangehöriger, war Eigentümer eines Sportwagens (Wert ca. <strong>130.000 €</strong>). Der Beklagte (B) kaufte den Wagen: <br>
+      <ul style="margin:.5rem 0 .5rem 1rem;line-height:1.8;font-size:.86rem">
+        <li>Treffpunkt: Imbiss an einer Tankstelle</li>
+        <li>Uhrzeit: <strong>23 Uhr</strong></li>
+        <li>Kaufpreis: 60.000 € + 70.000 € (in bar, aufgeteilt)</li>
+        <li>Fahrzeugpapiere: gefälscht</li>
+        <li>Verkäufer: unbekannte Personen</li>
+      </ul>
+      K verlangt Herausgabe des Fahrzeugs.
+    </div>
+    <div class="frage-box">❓ <strong>Frage:</strong> Hat B das Eigentum am Sportwagen gutgläubig erworben? (§§ 929, 932 BGB)</div>
+  </div>
+
+  <!-- Lückentext Sportwagen-Gutachten -->
+  <div class="card">
+    <div class="card-title">✏️ Aufgabe M7 – Gutachten-Lückentext: Kein gutgläubiger Erwerb wegen grober Fahrlässigkeit</div>
+    <p style="font-size:.85rem;margin-bottom:.5rem">Ergänzen Sie das Gutachten zum Sportwagen-Fall.</p>
+    <div class="lt-box" id="lt-sw">
+      <p><span class="lt-step-lbl lt-s1">Obersatz</span>
+      B könnte das Eigentum am Sportwagen gem. §§ 929,
+      <select class="blank" id="swb1" data-correct="932">
+        <option value="">—</option><option>932</option><option>935</option><option>816</option>
+      </select> BGB erworben haben. Dies setzt voraus, dass B
+      <select class="blank" id="swb2" data-correct="gutgläubig">
+        <option value="">—</option><option>gutgläubig</option><option>bösgläubig</option><option>fahrlässig</option>
+      </select> war.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s2">Voraussetzungen</span>
+      Gem. § 932 Abs. 2 BGB ist der Erwerb ausgeschlossen, wenn der Erwerber die fehlende Berechtigung des Veräußerers
+      <select class="blank" id="swb3" data-correct="kannte oder infolge grober Fahrlässigkeit nicht kannte">
+        <option value="">—</option><option>kannte oder infolge grober Fahrlässigkeit nicht kannte</option><option>hätte ahnen können</option><option>nicht kannte</option>
+      </select>. Grobe Fahrlässigkeit liegt vor, wenn der Erwerber die im Verkehr erforderliche Sorgfalt in besonders schwerem Maße
+      <select class="blank" id="swb4" data-correct="verletzt">
+        <option value="">—</option><option>verletzt</option><option>beachtet</option><option>anwendet</option>
+      </select>.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s3">Subsumtion</span>
+      Mehrere Umstände hätten B misstrauisch machen müssen: (1) Der Kaufpreis von 130.000 € wurde bei einem
+      <select class="blank" id="swb5" data-correct="Imbiss an einer Tankstelle">
+        <option value="">—</option><option>Imbiss an einer Tankstelle</option><option>Autohaus</option><option>Notariat</option>
+      </select> abgewickelt – ein völlig unüblicher Ort für ein Geschäft dieser Größenordnung. (2) Die Transaktion fand um
+      <select class="blank" id="swb6" data-correct="23 Uhr">
+        <option value="">—</option><option>23 Uhr</option><option>10 Uhr morgens</option><option>14 Uhr</option>
+      </select> statt, also zu ungewöhnlicher Zeit. (3) Die Fahrzeugpapiere waren
+      <select class="blank" id="swb7" data-correct="gefälscht">
+        <option value="">—</option><option>gefälscht</option><option>nicht vorhanden</option><option>korrekt</option>
+      </select>. (4) Der Verkäufer war
+      <select class="blank" id="swb8" data-correct="unbekannt">
+        <option value="">—</option><option>unbekannt</option><option>ein Händler</option><option>ein Freund</option>
+      </select> und kein regulärer Fahrzeughändler. Ein sorgfältiger Käufer hätte unter diesen Umständen den Kauf verweigert oder zumindest die Herkunft des Fahrzeugs
+      <select class="blank" id="swb9" data-correct="sorgfältig überprüft">
+        <option value="">—</option><option>sorgfältig überprüft</option><option>ignoriert</option><option>dem Verkäufer überlassen</option>
+      </select>. B handelte daher
+      <select class="blank" id="swb10" data-correct="grob fahrlässig">
+        <option value="">—</option><option>grob fahrlässig</option><option>sorgfältig</option><option>vorsätzlich</option>
+      </select> i.S.v. § 932 Abs. 2 BGB.</p>
+      <br>
+      <p><span class="lt-step-lbl lt-s4">Ergebnis</span>
+      Da B grob fahrlässig handelte, ist ein gutgläubiger Erwerb gem. § 932 BGB
+      <select class="blank" id="swb11" data-correct="ausgeschlossen">
+        <option value="">—</option><option>ausgeschlossen</option><option>möglich</option><option>fraglich</option>
+      </select>. K (spanischer Kläger) ist weiterhin Eigentümer und hat gegen B einen
+      <select class="blank" id="swb12" data-correct="Herausgabeanspruch gem. § 985 BGB">
+        <option value="">—</option><option>Herausgabeanspruch gem. § 985 BGB</option><option>Schadensersatzanspruch gem. § 816 BGB</option><option>Kaufpreisanspruch gem. § 433 BGB</option>
+      </select>.</p>
+    </div>
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="validateLT('sw',12)">✓ Prüfen</button>
+      <button class="btn btn-outline" onclick="toggleSol('sol-sw',this)">📄 Musterlösung</button>
+      <button class="btn btn-reset" onclick="resetLT('sw')">↺ Zurücksetzen</button>
+    </div>
+    <div class="val-summary" id="val-sw"></div>
+    <div class="sol-box" id="sol-sw">
+      <div class="sol-step s1"><div class="sol-lbl">Obersatz</div>B könnte das Eigentum gem. §§ 929, <strong>932</strong> BGB erworben haben. Dies setzt voraus, dass B <strong>gutgläubig</strong> war.</div>
+      <div class="sol-step s2"><div class="sol-lbl">Voraussetzungen</div>§ 932 Abs. 2 BGB: Ausschluss wenn B die fehlende Berechtigung <strong>kannte oder infolge grober Fahrlässigkeit nicht kannte</strong>. Grobe Fahrlässigkeit: Sorgfalt in schwerem Maße <strong>verletzt</strong>.</div>
+      <div class="sol-step s3"><div class="sol-lbl">Subsumtion</div>Indikatoren für grobe Fahrlässigkeit: (1) <strong>Imbiss an einer Tankstelle</strong> als Kaufort, (2) Uhrzeit: <strong>23 Uhr</strong>, (3) Papiere waren <strong>gefälscht</strong>, (4) Verkäufer war <strong>unbekannt</strong>. B hätte die Herkunft <strong>sorgfältig überprüft</strong> haben müssen → handelte <strong>grob fahrlässig</strong>.</div>
+      <div class="sol-step s4"><div class="sol-lbl">Ergebnis</div>Gutgläubiger Erwerb gem. § 932 BGB ist <strong>ausgeschlossen</strong>. K hat gegen B einen <strong>Herausgabeanspruch gem. § 985 BGB</strong>.</div>
+    </div>
+  </div>
+
+  <!-- Abschluss-Diskussion M8 -->
+  <div class="card">
+    <div class="card-title">💬 Aufgabe M8 – Reflexion &amp; Diskussion</div>
+    <div class="disc-box"><strong>„Welche Indizien sprechen im Sportwagen-Fall für grobe Fahrlässigkeit? Nennen Sie mindestens 3 Argumente und erklären Sie, warum ein sorgfältiger Käufer diese hätte beachten müssen."</strong></div>
+    <button class="btn btn-outline" style="margin-top:.7rem" onclick="toggleSol('sol-m8',this)">💡 Lösungshinweis anzeigen</button>
+    <div class="sol-box" id="sol-m8">
+      <p style="font-size:.86rem;line-height:1.9">
+        <strong>1. Unüblicher Kaufort (Imbiss / Tankstelle):</strong> Ein Fahrzeug im Wert von 130.000 € wird üblicherweise bei einem Händler, einem Notar oder zumindest in einem seriösen Umfeld verkauft. Ein Imbiss ist kein geeigneter Ort für ein Geschäft dieser Größenordnung – das hätte B misstrauisch machen müssen.<br><br>
+        <strong>2. Ungewöhnliche Uhrzeit (23 Uhr):</strong> Seriöse Fahrzeugkäufe finden tagsüber statt. Ein nächtliches Treffen deutet auf den Versuch hin, den Kauf zu verschleiern.<br><br>
+        <strong>3. Gefälschte Fahrzeugpapiere:</strong> Jeder Käufer muss die Fahrzeugpapiere sorgfältig prüfen. Gefälschte Dokumente sind ein klares Warnsignal – auch wenn B die Fälschung nicht sofort erkennen konnte, hätte er sie einer Überprüfung unterziehen müssen.<br><br>
+        <strong>4. Bargeldzahlung in zwei Teilen:</strong> Die Aufspaltung in 60.000 € + 70.000 € bei einem Unbekannten deutet auf den Versuch hin, die Transaktion zu verschleiern (mögliches Geldwäsche-Muster).<br><br>
+        <strong>Fazit:</strong> Die Gesamtheit dieser Umstände hätte einen sorgfältigen Käufer veranlasst, den Kauf abzulehnen oder die Herkunft des Fahrzeugs intensiv zu prüfen. B hat diese Sorgfalt unterlassen → grobe Fahrlässigkeit.
+      </p>
+    </div>
+  </div>
+
+  <!-- Abschluss-Quiz -->
+  <div class="section-head sh-a2">🎯 Abschlusstest – Alle Normen auf einem Blick</div>
+  <div class="card">
+    <div class="card-title">📊 Abschlussquiz: Was haben Sie gelernt?</div>
+    <div class="q-item" id="fq1">
+      <div class="q-text">Wann ist eine Sache „abhandengekommen" i.S.v. § 935 BGB?</div>
+      <label class="opt" onclick="answerQ('fq1',false)">Wenn der Eigentümer das Ding verschenkt hat.</label>
+      <label class="opt" onclick="answerQ('fq1',true)">Wenn der Eigentümer den Besitz ohne seinen Willen verloren hat (z.B. Diebstahl, Verlust). ✓</label>
+      <label class="opt" onclick="answerQ('fq1',false)">Wenn der Besitzer die Sache verliehen hat.</label>
+      <div class="q-fb" id="fq1-fb"></div>
+    </div>
+    <div class="q-item" id="fq2">
+      <div class="q-text">§ 816 Abs. 1 S. 2 BGB gibt dem Eigentümer einen Anspruch auf Herausgabe gegen:</div>
+      <label class="opt" onclick="answerQ('fq2',false)">Den Nichtberechtigten, der entgeltlich verfügt hat.</label>
+      <label class="opt" onclick="answerQ('fq2',true)">Den unentgeltlich Begünstigten (z.B. den Beschenkten), auch ohne Verschulden. ✓</label>
+      <label class="opt" onclick="answerQ('fq2',false)">Den Käufer, der bösgläubig war.</label>
+      <div class="q-fb" id="fq2-fb"></div>
+    </div>
+    <div class="q-item" id="fq3">
+      <div class="q-text">Was ist der wesentliche Unterschied zwischen § 816 BGB und § 823 BGB?</div>
+      <label class="opt" onclick="answerQ('fq3',true)">§ 816 setzt kein Verschulden voraus (Anspruch allein wegen der Verfügung). § 823 erfordert Verschulden (Vorsatz oder Fahrlässigkeit). ✓</label>
+      <label class="opt" onclick="answerQ('fq3',false)">§ 816 gilt nur für Grundstücke, § 823 für bewegliche Sachen.</label>
+      <label class="opt" onclick="answerQ('fq3',false)">§ 823 ist immer günstiger für den Geschädigten.</label>
+      <div class="q-fb" id="fq3-fb"></div>
+    </div>
+    <div class="q-item" id="fq4">
+      <div class="q-text">Eine Probefahrt führt dazu, dass das Fahrzeug gestohlen wird. Hat der ursprüngliche Eigentümer einen § 985-Anspruch gegen einen gutgläubigen Drittkäufer?</div>
+      <label class="opt" onclick="answerQ('fq4',false)">Ja – der Diebstahl macht die Sache „abhandengekommen", § 935 greift.</label>
+      <label class="opt" onclick="answerQ('fq4',true)">Nein – die freiwillige Übergabe zur Probefahrt ist kein Abhandenkommen. Der Drittkäufer kann gutgläubig erwerben. ✓</label>
+      <label class="opt" onclick="answerQ('fq4',false)">Ja – bei Fahrzeugen ist gutgläubiger Erwerb generell ausgeschlossen.</label>
+      <div class="q-fb" id="fq4-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ JAVASCRIPT ════════════════════════════════ -->
+<script>
+// ── Tab-Navigation ──────────────────────────────────────────────────────────
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Quiz-Antworten (MC) ─────────────────────────────────────────────────────
+function answerQ(id, isCorrect) {
+  const box = document.getElementById(id);
+  if (box.dataset.answered) return;
+  box.dataset.answered = '1';
+  const fb = document.getElementById(id + '-fb');
+  const opts = box.querySelectorAll('.opt');
+  const clicked = event.currentTarget;
+  if (isCorrect) {
+    clicked.style.cssText = 'background:#dcfce7;border-color:#15803d;color:#14532d;font-weight:600';
+    fb.textContent = '✓ Richtig!';
+    fb.style.cssText = 'color:#15803d;font-weight:600;margin-top:.4rem;font-size:.85rem;display:block';
+  } else {
+    clicked.style.cssText = 'background:#fee2e2;border-color:#dc2626;color:#7f1d1d';
+    fb.textContent = '✗ Leider falsch. Wählen Sie die markierte richtige Antwort.';
+    fb.style.cssText = 'color:#dc2626;font-weight:600;margin-top:.4rem;font-size:.85rem;display:block';
+    opts.forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) {
+        o.style.cssText = 'background:#dcfce7;border-color:#15803d;color:#14532d;font-weight:600';
+      }
+    });
+  }
+  opts.forEach(o => o.style.pointerEvents = 'none');
+}
+
+// ── Theorie-Quiz ────────────────────────────────────────────────────────────
+var tqScore = 0, tqAnswered = 0, tqTotal = 6;
+function answerTQ(id, correct) {
+  var box = document.getElementById(id);
+  if (box.dataset.done) return;
+  box.dataset.done = '1';
+  tqAnswered++;
+  if (correct) tqScore++;
+  var fb = document.getElementById(id + '-fb');
+  var opts = box.querySelectorAll('.opt');
+  if (correct) {
+    event.currentTarget.style.cssText = 'background:#dcfce7;border-color:#15803d;color:#14532d;font-weight:600';
+    fb.textContent = '✓ Richtig!';
+    fb.style.cssText = 'color:#15803d;font-weight:600;margin-top:.4rem;font-size:.85rem;display:block';
+  } else {
+    event.currentTarget.style.cssText = 'background:#fee2e2;border-color:#dc2626;color:#7f1d1d';
+    fb.textContent = '✗ Falsch.';
+    fb.style.cssText = 'color:#dc2626;font-weight:600;margin-top:.4rem;font-size:.85rem;display:block';
+    opts.forEach(function(o) {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes('true')) {
+        o.style.cssText = 'background:#dcfce7;border-color:#15803d;color:#14532d;font-weight:600';
+      }
+    });
+  }
+  opts.forEach(function(o) { o.style.pointerEvents = 'none'; });
+  var pct = Math.round((tqAnswered / tqTotal) * 100);
+  document.getElementById('tq-bar').style.width = pct + '%';
+  document.getElementById('tq-score').textContent = tqScore + ' / ' + tqAnswered + ' richtig';
+  if (tqAnswered === tqTotal) {
+    var res = document.getElementById('tq-result');
+    res.style.display = 'block';
+    if (tqScore === tqTotal) res.textContent = '🏆 Perfekt! Alle ' + tqTotal + ' Fragen richtig!';
+    else if (tqScore >= Math.ceil(tqTotal * 0.7)) res.textContent = '👍 Gut! ' + tqScore + ' von ' + tqTotal + ' richtig.';
+    else res.textContent = '📚 Bitte nochmals die Theorie wiederholen. ' + tqScore + ' von ' + tqTotal + ' richtig.';
+  }
+}
+
+// ── Lückentext prüfen ──────────────────────────────────────────────────────
+function validateLT(prefix, total) {
+  var correct = 0;
+  for (var i = 1; i <= total; i++) {
+    var el = document.getElementById(prefix + 'b' + i);
+    if (!el) continue;
+    if (el.value === el.dataset.correct) {
+      el.style.cssText = 'background:#dcfce7;border-color:#15803d;color:#14532d';
+      correct++;
+    } else {
+      el.style.cssText = 'background:#fee2e2;border-color:#dc2626;color:#7f1d1d';
+    }
+  }
+  var pct = Math.round((correct / total) * 100);
+  var val = document.getElementById('val-' + prefix);
+  if (val) {
+    val.style.display = 'block';
+    if (correct === total) {
+      val.style.cssText = 'display:block;background:#dcfce7;border:1px solid #15803d;color:#14532d;padding:.7rem 1rem;border-radius:.5rem;font-weight:600;margin-top:.5rem';
+      val.textContent = '🏆 Perfekt! Alle ' + total + ' Lücken korrekt ausgefüllt.';
+    } else {
+      val.style.cssText = 'display:block;background:#fef3c7;border:1px solid #d97706;color:#92400e;padding:.7rem 1rem;border-radius:.5rem;font-weight:600;margin-top:.5rem';
+      val.textContent = correct + ' von ' + total + ' Lücken richtig (' + pct + '%). Rot markierte Felder bitte korrigieren.';
+    }
+  }
+}
+
+function resetLT(prefix) {
+  var el, i = 1;
+  while ((el = document.getElementById(prefix + 'b' + i))) {
+    el.value = '';
+    el.style.cssText = '';
+    i++;
+  }
+  var val = document.getElementById('val-' + prefix);
+  if (val) val.style.display = 'none';
+}
+
+// ── Rollen-Check ────────────────────────────────────────────────────────────
+function checkRole(sel) {
+  // handled in checkAllRoles
+}
+
+function checkAllRoles(containerId, valId) {
+  var container = document.getElementById(containerId);
+  var sels = container.querySelectorAll('.role-sel');
+  var correct = 0;
+  sels.forEach(function(sel) {
+    if (sel.value === sel.dataset.correct) {
+      sel.style.cssText = 'background:#dcfce7;border-color:#15803d;color:#14532d;font-weight:600';
+      correct++;
+    } else {
+      sel.style.cssText = 'background:#fee2e2;border-color:#dc2626;color:#7f1d1d';
+    }
+  });
+  var val = document.getElementById(valId);
+  if (val) {
+    val.style.display = 'block';
+    if (correct === sels.length) {
+      val.style.cssText = 'display:block;background:#dcfce7;border:1px solid #15803d;color:#14532d;padding:.7rem 1rem;border-radius:.5rem;font-weight:600;margin-top:.5rem';
+      val.textContent = '🏆 Alle ' + sels.length + ' Felder korrekt!';
+    } else {
+      val.style.cssText = 'display:block;background:#fef3c7;border:1px solid #d97706;color:#92400e;padding:.7rem 1rem;border-radius:.5rem;font-weight:600;margin-top:.5rem';
+      val.textContent = correct + ' von ' + sels.length + ' korrekt. Rot markierte Felder überprüfen.';
+    }
+  }
+}
+
+function resetRoles(containerId, valId) {
+  var container = document.getElementById(containerId);
+  container.querySelectorAll('.role-sel').forEach(function(sel) {
+    sel.value = '';
+    sel.style.cssText = '';
+  });
+  var val = document.getElementById(valId);
+  if (val) val.style.display = 'none';
+}
+
+// ── Accordion ───────────────────────────────────────────────────────────────
+function toggleAcc(el) {
+  var body = el.nextElementSibling;
+  body.classList.toggle('open');
+  el.classList.toggle('open');
+}
+function toggleAccordion(el) { toggleAcc(el); }
+
+// ── Musterlösung ein/ausblenden ─────────────────────────────────────────────
+function toggleSol(id, btn) {
+  var box = document.getElementById(id);
+  if (!box) return;
+  var isHidden = box.style.display !== 'block';
+  box.style.display = isHidden ? 'block' : 'none';
+  if (btn) btn.textContent = isHidden ? '🙈 Musterlösung ausblenden' : '📄 Musterlösung anzeigen';
+}
+</script>
+</body>
+</html>
